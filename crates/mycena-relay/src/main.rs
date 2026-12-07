@@ -39,13 +39,23 @@ struct Args {
     status_token: Option<String>,
 }
 
-#[derive(NetworkBehaviour)]
-struct RelayBehaviour {
-    relay: relay::Behaviour,
-    identify: identify::Behaviour,
-    ping: ping::Behaviour,
-    kad: kad::Behaviour<MemoryStore>,
+// Same rustc 1.100 `unreachable_code` false positive as `mycena-node`'s mesh
+// behaviour: the libp2p 0.47 derive emits `libp2p_core::util::unreachable` for
+// uninhabited protocol variants, and the new lint treats that call as dead.
+#[allow(unreachable_code)]
+mod relay_behaviour {
+    use super::*;
+
+    #[derive(NetworkBehaviour)]
+    pub(super) struct RelayBehaviour {
+        pub(super) relay: relay::Behaviour,
+        pub(super) identify: identify::Behaviour,
+        pub(super) ping: ping::Behaviour,
+        pub(super) kad: kad::Behaviour<MemoryStore>,
+    }
 }
+
+use relay_behaviour::{RelayBehaviour, RelayBehaviourEvent};
 
 fn atomic_saturating_sub(a: &AtomicU64) {
     // fetch_update is deprecated on newer toolchains and try_update is still

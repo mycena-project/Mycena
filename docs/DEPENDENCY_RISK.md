@@ -108,6 +108,18 @@ Regenerate locally:
 - [SECURITY_DEBT_REGISTER.md](./SECURITY_DEBT_REGISTER.md) — application-level debt
 - [ARCHITECTURE_RISKS.md](./ARCHITECTURE_RISKS.md) — sled blast radius
 
+## RustSec 2026-11-29 to 2026-12-06
+
+`cargo deny` started failing local commits on 2026-12-07 because the advisory database had moved on after the last commit (2026-11-26).
+
+| Crate | Change |
+|---|---|
+| `serde_json` | 1.0.151 → 1.0.157 (RUSTSEC-2026-0649, RUSTSEC-2026-0650) |
+| `wasmtime` | 36.0.23 → 36.0.24 (the 36.0.24 patch line covers the December Wasmtime advisories) |
+| `snow` | 0.9.6 → 0.9.7 (RUSTSEC-2026-0626, Noise handshake rollback) |
+| `curve25519-dalek` 5.0.0 | → 5.1.0 (the copy required by `x25519-dalek` 3) |
+| `curve25519-dalek` 4.1.3 | Still required by `ed25519-dalek` 2.2.0, `snow` 0.9.7 and `x25519-dalek` 2.0.1. RUSTSEC-2026-0620 is the AVX-512 backend only; stable builds do not select it. Ignored until 2027-03-31. |
+
 ## zip 0.6 (review 2026-11-24)
 
 zip is now built with `default-features = false, features = ["deflate"]`, which removes AES, zstd and bzip2 support (and RUSTSEC-2026-0403/0410 via zstd). RUSTSEC-2026-0429/0545/0548 remain allowlisted until 2027-03-31: bundles are opened via the central directory (`ZipArchive::by_name`) after the bundle signature check; `extract`, `ZipStreamReader` and AES entries are not used. Planned fix: move to zip 2.x/9.x together with the mini-app bundle format review.

@@ -1,5 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Mycena Project
+//
+// rustc 1.100 flags `unreachable_code` inside the libp2p 0.47 `NetworkBehaviour`
+// derive. Every generated token uses the derive's call-site span, so the lint
+// points at `#[derive(NetworkBehaviour)]` and cannot be allowed on that line
+// alone. The generated poll and connection-handler code is what the swarm runs.
+// The allow stays in this module so the rest of the crate is still checked.
+#![allow(unreachable_code)]
 use libp2p::kad::store::MemoryStore;
 use libp2p::{
     gossipsub::{self, MessageAuthenticity},
