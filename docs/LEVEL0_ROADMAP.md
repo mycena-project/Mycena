@@ -1,6 +1,7 @@
 # Level 0 Mesh — Roadmap
 
-**Status:** Active  
+**Status:** Design record. The schedule is [ROADMAP.md](./ROADMAP.md). This document keeps the phased design from the first desktop and Android chat toward an offline mesh. On questions of current status, [ROADMAP.md](./ROADMAP.md) and [KNOWN_LIMITATIONS.md](./KNOWN_LIMITATIONS.md) are the authority.
+
 **Milestone reached:** Mac desktop and Android discover each other, connect via QR, and exchange **E2E encrypted** chat messages.
 
 This document tracks phased work from the current milestone toward the Level 0 vision:

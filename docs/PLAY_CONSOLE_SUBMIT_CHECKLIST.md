@@ -64,7 +64,7 @@ See [PLAY_CONSOLE_DATA_SAFETY.md §2](./PLAY_CONSOLE_DATA_SAFETY.md#2-data-types
 ## After submit
 
 - [ ] Save Data Safety export / screenshot for audit trail
-- [ ] Note submission date in [PRE_RELEASE_GAPS.md](./PRE_RELEASE_GAPS.md)
+- [ ] Note submission date in [PRE_RELEASE_GAPS.md](./archive/PRE_RELEASE_GAPS.md)
 - [ ] Schedule [EXTERNAL_SECURITY_REVIEW.md](./EXTERNAL_SECURITY_REVIEW.md) if not started
 
 ---

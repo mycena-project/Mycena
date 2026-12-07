@@ -15,7 +15,7 @@ This document is the **adversary and asset model** that unifies existing securit
 | [PRIVACY_ROADMAP.md](./PRIVACY_ROADMAP.md) | Privacy phases A–D and data-minimization plan |
 | [SECURITY_ASSUMPTIONS.md](./SECURITY_ASSUMPTIONS.md) | User-facing trust assumptions |
 | [PLAY_CONSOLE_DATA_SAFETY.md](./PLAY_CONSOLE_DATA_SAFETY.md) | Play Store Data Safety form fill-in guide |
-| [PRE_RELEASE_GAPS.md](./PRE_RELEASE_GAPS.md) | Do-now vs document vs external before Play beta |
+| [PRE_RELEASE_GAPS.md](./archive/PRE_RELEASE_GAPS.md) | Do-now vs document vs external before Play beta |
 | [BETA_SECURITY_ASSESSMENT.md](./BETA_SECURITY_ASSESSMENT.md) | Scenario verdicts (protest, hostile country, …) |
 | [KNOWN_LIMITATIONS.md](./KNOWN_LIMITATIONS.md) | Explicit non-goals |
 | [VOUCHER_SETTLEMENT.md](./VOUCHER_SETTLEMENT.md) · [CUSTODY_DTN.md](./CUSTODY_DTN.md) | Asset-specific protocol detail |

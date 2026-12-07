@@ -2,7 +2,7 @@
 
 **Goal:** Minimize data collection, metadata leakage, and identifiability—while staying honest about what mesh + relay architectures cannot hide.
 
-**Companion:** [THREAT_MODEL.md](./THREAT_MODEL.md) · [BETA_SECURITY_ASSESSMENT.md](./BETA_SECURITY_ASSESSMENT.md) · [PRE_RELEASE_GAPS.md](./PRE_RELEASE_GAPS.md) · [SECURITY_DEBT_REGISTER.md](./SECURITY_DEBT_REGISTER.md)
+**Companion:** [THREAT_MODEL.md](./THREAT_MODEL.md) · [BETA_SECURITY_ASSESSMENT.md](./BETA_SECURITY_ASSESSMENT.md) · [PRE_RELEASE_GAPS.md](./archive/PRE_RELEASE_GAPS.md) · [SECURITY_DEBT_REGISTER.md](./SECURITY_DEBT_REGISTER.md)
 
 ---
 

@@ -1,5 +1,7 @@
 # Mycena release candidate
 
+**Archived record.** Kept so the evidence stays readable. Current plan: [ROADMAP.md](../ROADMAP.md). Current limits: [KNOWN_LIMITATIONS.md](../KNOWN_LIMITATIONS.md).
+
 **Candidate ID:** `0.1.75-rc.1`
 **Gate:** [RELEASE_FREEZE_PLAN.md](./RELEASE_FREEZE_PLAN.md) **G9**
 **Date (UTC):** 2026-08-29T15:02:46Z
@@ -78,7 +80,7 @@ This key is a **local technical-beta key** generated 2026-08-29 for this candida
 | Surface | Claim |
 |---------|--------|
 | **Intended** | Android API 26–34, ABIs `armeabi-v7a` / `arm64-v8a` / `x86_64` (native `libuniffi_mycena.so` present for all three) |
-| **Hardware matrix** | [HARDWARE_TEST_MATRIX.md](./HARDWARE_TEST_MATRIX.md) — **all rows `unrun`** |
+| **Hardware matrix** | [HARDWARE_TEST_MATRIX.md](../HARDWARE_TEST_MATRIX.md) — **all rows `unrun`** |
 | **Samsung** | **UNVERIFIED** (G4 option b still required in public copy until a named device exists) |
 | **Desktop Tauri** | **NOT APPLICABLE** for this candidate (Android APK only) |
 | **iOS** | Out of freeze scope |
@@ -136,7 +138,7 @@ Mark **`UNVERIFIED`** — not PASS:
 
 ## 6. Known limitations
 
-See [KNOWN_LIMITATIONS.md](./KNOWN_LIMITATIONS.md), [BETA_SECURITY_ASSESSMENT.md](./BETA_SECURITY_ASSESSMENT.md), [THREAT_MODEL.md](./THREAT_MODEL.md) §2.1.
+See [KNOWN_LIMITATIONS.md](../KNOWN_LIMITATIONS.md), [BETA_SECURITY_ASSESSMENT.md](../BETA_SECURITY_ASSESSMENT.md), [THREAT_MODEL.md](../THREAT_MODEL.md) §2.1.
 
 In particular for this candidate:
 
@@ -144,7 +146,7 @@ In particular for this candidate:
 - MeshCoin is preview utility, not money.
 - No Tor-class / whistleblower / forensic claims.
 - Sideload APK trust is the **signer cert + hash**, not Play review.
-- Group PSK, WebView TCB, unsigned residuals R1–R10 as in [ACCEPTED_SECURITY_RESIDUALS.md](./ACCEPTED_SECURITY_RESIDUALS.md) (GitHub-only unsigned freeze disposition 2026-08-29).
+- Group PSK, WebView TCB, unsigned residuals R1–R10 as in [ACCEPTED_SECURITY_RESIDUALS.md](../ACCEPTED_SECURITY_RESIDUALS.md) (GitHub-only unsigned freeze disposition 2026-08-29).
 
 ---
 
@@ -168,7 +170,7 @@ The freeze backlog is **not** substantially complete. P0 items still `open` or `
 
 | Item | Status |
 |------|--------|
-| Internal G7 review | [SECURITY_RELEASE_REVIEW.md](./SECURITY_RELEASE_REVIEW.md) dated 2026-08-29. **Not** a certification. |
+| Internal G7 review | [SECURITY_RELEASE_REVIEW.md](../SECURITY_RELEASE_REVIEW.md) dated 2026-08-29. **Not** a certification. |
 | External audit | **Not commissioned.** Explicitly deferred for GitHub-only beta. |
 | Residuals R1–R10 | Unsigned; GitHub-only freeze-accepted 2026-08-29 |
 | Secret scan on this SHA | **UNVERIFIED** |
@@ -201,7 +203,7 @@ adb install -r artifacts/technical-beta/mycena-0.1.75-technical-beta-android.apk
 
 A prior local candidate also exists at `artifacts/release-candidate/` if that directory is still on the machine; prefer the script output above for new installs.
 
-Or copy the APK to a phone and use the system installer (unknown apps / Play Protect / Samsung Auto Blocker as in [OFFLINE_DISTRIBUTION.md](./OFFLINE_DISTRIBUTION.md)).
+Or copy the APK to a phone and use the system installer (unknown apps / Play Protect / Samsung Auto Blocker as in [OFFLINE_DISTRIBUTION.md](../OFFLINE_DISTRIBUTION.md)).
 
 Verify hash before install:
 
@@ -266,6 +268,6 @@ This APK is the **offline distribution artifact** (complete universal package, n
 
 **G10:** **not approved.** Do not declare release freeze, hardware certification, or that the public release gate passed. The allowed public label is **Public Technical Beta — Feature Development Frozen, Release Validation Ongoing** ([DEVELOPMENT_FREEZE.md](./DEVELOPMENT_FREEZE.md)).
 
-**RFB-REL-01 decision:** freeze / phone-to-phone uses a **Technical Beta** universal `assembleRelease` APK with a **local tester key** (`./scripts/build-technical-beta-apk.sh`). That artifact is for technical-beta/offline testing and is **not** the Play Store artifact. `./android/build.sh` remains the **Development** debug APK. GitHub `reproducible-build.sh` still copies debug. **Do not mix keys.** See [TECHNICAL_BETA_ARTIFACT.md](./TECHNICAL_BETA_ARTIFACT.md).
+**RFB-REL-01 decision:** freeze / phone-to-phone uses a **Technical Beta** universal `assembleRelease` APK with a **local tester key** (`./scripts/build-technical-beta-apk.sh`). That artifact is for technical-beta/offline testing and is **not** the Play Store artifact. `./android/build.sh` remains the **Development** debug APK. GitHub `reproducible-build.sh` still copies debug. **Do not mix keys.** See [TECHNICAL_BETA_ARTIFACT.md](../TECHNICAL_BETA_ARTIFACT.md).
 
 **RFB-REL-02:** still `open` — no tag, no GitHub Release (explicit non-publish).

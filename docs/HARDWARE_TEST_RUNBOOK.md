@@ -2,7 +2,7 @@
 
 **Purpose:** Another developer can execute the freeze Definition of Done (Android hardware gates) without asking the original author.
 
-**Does not replace:** [RELEASE_FREEZE_PLAN.md](./RELEASE_FREEZE_PLAN.md) (gates), [RELEASE_FREEZE_BACKLOG.md](./RELEASE_FREEZE_BACKLOG.md) (queue).
+**Does not replace:** [RELEASE_FREEZE_PLAN.md](./archive/RELEASE_FREEZE_PLAN.md) (gates), [RELEASE_FREEZE_BACKLOG.md](./archive/RELEASE_FREEZE_BACKLOG.md) (queue).
 **Results live in:** [HARDWARE_TEST_MATRIX.md](./HARDWARE_TEST_MATRIX.md).
 **Crashes / logcat:** [CRASH_REPORTING.md](./CRASH_REPORTING.md).
 

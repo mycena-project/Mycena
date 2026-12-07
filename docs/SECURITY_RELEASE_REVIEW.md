@@ -4,7 +4,7 @@
 **HEAD SHA:** `fb32b1e5c89b318e14b1adc2a76b7dcefac6b3ec` (`fb32b1e Free disk on rust-budget so hosted runners can link tests.`)
 **Working tree:** this clone also contains **uncommitted** freeze work (share, Samsung/stability harness, public-repo hygiene). Findings that depend only on committed HEAD are marked. Findings that depend on the working tree are marked.
 **Reviewer:** internal freeze review (Mycena maintainers). **Not** an external auditor. **No named independent reviewer.**
-**Plan:** [RELEASE_FREEZE_PLAN.md](./RELEASE_FREEZE_PLAN.md) G7.
+**Plan:** [RELEASE_FREEZE_PLAN.md](./archive/RELEASE_FREEZE_PLAN.md) G7.
 **Threat model:** [THREAT_MODEL.md](./THREAT_MODEL.md) **v1.1**. The freeze plan’s “§8 checklist” is the **mapping table**. The reviewer checklist used here is **§9**.
 **Debt snapshot:** [SECURITY_DEBT_REGISTER.md](./SECURITY_DEBT_REGISTER.md) last updated **2026-08-29**.
 
@@ -20,7 +20,7 @@ This document is a **dated internal review**. It is **not** a certification, **n
 
 **Do not claim:** “Mycena is secure,” Signal-class metadata privacy, whistleblower/Tor resistance, or that GitHub debug APKs are official M-of-N releases.
 
-**G7 gate:** this page **is** the required internal review. It does **not** by itself pass freeze G7/G10: [RFB-SEC-04](./RELEASE_FREEZE_BACKLOG.md) (Gitleaks job URL on freeze SHA) and RC SBOM / `release-verify` remain open. Do not tick plan checkboxes from this file alone.
+**G7 gate:** this page **is** the required internal review. It does **not** by itself pass freeze G7/G10: [RFB-SEC-04](./archive/RELEASE_FREEZE_BACKLOG.md) (Gitleaks job URL on freeze SHA) and RC SBOM / `release-verify` remain open. Do not tick plan checkboxes from this file alone.
 
 ---
 
@@ -81,7 +81,7 @@ Status vocabulary: `mitigated` · `residual accepted` · `process gap` · `doc d
 | **Status** | `process gap` — **explicitly deferred** for GitHub-only technical beta (2026-08-29, Mycena maintainers). **Not** scheduled. |
 | **Mitigation** | Internal review (this file) + public honesty docs. Class: **4** for GitHub freeze; **missing 3** for Play. |
 | **Residual risk** | Unknown classes of bugs an external review would catch. Preview users must not treat the app as audited. |
-| **Release impact** | Does **not** invent a Play blocker beyond [PRE_RELEASE_GAPS.md](./PRE_RELEASE_GAPS.md). **Must not** be described as “security audited.” |
+| **Release impact** | Does **not** invent a Play blocker beyond [PRE_RELEASE_GAPS.md](./archive/PRE_RELEASE_GAPS.md). **Must not** be described as “security audited.” |
 
 ### SR-RES-01 — Residual register unsigned
 
@@ -220,7 +220,7 @@ Status vocabulary: `mitigated` · `residual accepted` · `process gap` · `doc d
 | Field | Content |
 |-------|---------|
 | **Severity** | Low–Medium (hygiene) |
-| **Evidence** | SD-150: `cargo vet` missing. `.github/dependabot.yml` **file** present; GitHub **setting** may be off until public ([PUBLIC_REPOSITORY_AUDIT.md](./PUBLIC_REPOSITORY_AUDIT.md)). |
+| **Evidence** | SD-150: `cargo vet` missing. `.github/dependabot.yml` **file** present; GitHub **setting** may be off until public ([PUBLIC_REPOSITORY_AUDIT.md](./archive/PUBLIC_REPOSITORY_AUDIT.md)). |
 | **Affected component** | Supply chain |
 | **Status** | `documented residual` / G8 |
 | **Mitigation** | Class **1** for deny/audit. Not cargo vet. Not **3**. |
@@ -255,7 +255,7 @@ Status vocabulary: `mitigated` · `residual accepted` · `process gap` · `doc d
 
 | Field | Content |
 |-------|---------|
-| **Severity** | High **until** Gitleaks evidence (plan P0-06); tracked tree previously clean ([PUBLIC_REPOSITORY_AUDIT.md](./PUBLIC_REPOSITORY_AUDIT.md)) |
+| **Severity** | High **until** Gitleaks evidence (plan P0-06); tracked tree previously clean ([PUBLIC_REPOSITORY_AUDIT.md](./archive/PUBLIC_REPOSITORY_AUDIT.md)) |
 | **Evidence** | `.github/workflows/secret-scan.yml`: Gitleaks, `fetch-depth: 0`. **No job URL** for `fb32b1e`. Play/release workflows reference `${{ secrets.* }}` names only. `android.injected.signing.*` for release keystore — not in git. `local.properties` gitignored. |
 | **Affected component** | GitHub Actions, git history |
 | **Status** | `process gap` (RFB-SEC-04) |
@@ -338,7 +338,7 @@ Reviewed [SECURITY.md](../SECURITY.md):
 
 ## What would still block Play (unchanged)
 
-From [PRE_RELEASE_GAPS.md](./PRE_RELEASE_GAPS.md) and freeze plan: named residual sign-off, **scheduled** (not necessarily finished) external review, Play Data Safety, privacy URL, official signing. **None of those are claimed done.**
+From [PRE_RELEASE_GAPS.md](./archive/PRE_RELEASE_GAPS.md) and freeze plan: named residual sign-off, **scheduled** (not necessarily finished) external review, Play Data Safety, privacy URL, official signing. **None of those are claimed done.**
 
 ---
 

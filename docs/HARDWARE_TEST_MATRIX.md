@@ -17,8 +17,8 @@ One-device leftovers (optional, non-destructive first): HV-15 reboot, HV-06 BLE 
 
 **How to run:** [HARDWARE_TEST_RUNBOOK.md](./HARDWARE_TEST_RUNBOOK.md)
 **Crashes / adb:** [CRASH_REPORTING.md](./CRASH_REPORTING.md)
-**Gates:** [RELEASE_FREEZE_PLAN.md](./RELEASE_FREEZE_PLAN.md) §4–§5.1
-**Queue:** [RELEASE_FREEZE_BACKLOG.md](./RELEASE_FREEZE_BACKLOG.md) RFB-HW-01, HW-02, HW-03, OEM-01–03
+**Gates:** [RELEASE_FREEZE_PLAN.md](./archive/RELEASE_FREEZE_PLAN.md) §4–§5.1
+**Queue:** [RELEASE_FREEZE_BACKLOG.md](./archive/RELEASE_FREEZE_BACKLOG.md) RFB-HW-01, HW-02, HW-03, OEM-01–03
 
 Copy a filled snapshot into `docs/freeze-evidence/` **only** as a summary table (models, SHA, pass/fail). Never commit logcat, bugreports, or chat bodies.
 

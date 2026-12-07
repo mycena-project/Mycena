@@ -1,5 +1,7 @@
 # Final development freeze gate (G10)
 
+**Archived record.** Kept so the evidence stays readable. Current plan: [ROADMAP.md](../ROADMAP.md). Current limits: [KNOWN_LIMITATIONS.md](../KNOWN_LIMITATIONS.md).
+
 **Date (UTC):** 2026-08-29
 **HEAD:** `fb32b1e5c89b318e14b1adc2a76b7dcefac6b3ec`
 **Working tree:** dirty (uncommitted freeze work). Not a tagged SHA.
@@ -27,10 +29,10 @@ Public label: **Public Technical Beta — Feature Development Frozen, Release Va
 | Area | Status | Evidence |
 |------|--------|----------|
 | **Automated tests** | `UNVERIFIED` on freeze SHA / this APK | G7 session ran selected Rust tests (SD-030, SD-081, miniapp sideload) on the dirty tree. No CI job URLs (RFB-TEST-01). `./gradlew testDebugUnitTest` not recorded this gate. Full `check-dependencies.sh` not recorded. |
-| **Hardware tests** | `FAIL` | [HARDWARE_TEST_MATRIX.md](./HARDWARE_TEST_MATRIX.md): **all rows `unrun`**. Pixel 6 battery notes are not this matrix. |
-| **Samsung tests** | `FAIL` as G4 pass; **P1 exception text exists** | No named Galaxy/One UI row. [KNOWN_LIMITATIONS.md](./KNOWN_LIMITATIONS.md) states Samsung is not hardware-verified. Static audit only ([SAMSUNG_STABILITY_AUDIT.md](./SAMSUNG_STABILITY_AUDIT.md)). |
+| **Hardware tests** | `FAIL` | [HARDWARE_TEST_MATRIX.md](../HARDWARE_TEST_MATRIX.md): **all rows `unrun`**. Pixel 6 battery notes are not this matrix. |
+| **Samsung tests** | `FAIL` as G4 pass; **P1 exception text exists** | No named Galaxy/One UI row. [KNOWN_LIMITATIONS.md](../KNOWN_LIMITATIONS.md) states Samsung is not hardware-verified. Static audit only ([SAMSUNG_STABILITY_AUDIT.md](../SAMSUNG_STABILITY_AUDIT.md)). |
 | **Phone-to-phone tests** | `FAIL` | No two-phone record. Share **code** is `in_progress` (RFB-P2P-*). G3 requires a physical pair. |
-| **Security review** | Internal `PASS` as a dated note; gate `FAIL` | [SECURITY_RELEASE_REVIEW.md](./SECURITY_RELEASE_REVIEW.md): not a certification; no external audit. Secret-scan job URL **missing** (RFB-SEC-04, plan P0). |
+| **Security review** | Internal `PASS` as a dated note; gate `FAIL` | [SECURITY_RELEASE_REVIEW.md](../SECURITY_RELEASE_REVIEW.md): not a certification; no external audit. Secret-scan job URL **missing** (RFB-SEC-04, plan P0). |
 | **Repository audit** | `PARTIAL` | [PUBLIC_REPOSITORY_AUDIT.md](./PUBLIC_REPOSITORY_AUDIT.md): **CONDITIONALLY READY** — no tracked secrets found; G8 not complete (Dependabot setting, CI tier, scan URL). |
 | **Release build** | Artifact `PASS`; G9 `FAIL` | `0.1.75-rc.1` `assembleRelease`, not debug-signed. Dirty tree. Not tagged. Not published. |
 | **Artifact verification** | Hash `PASS`; install `UNVERIFIED`; M-of-N `UNVERIFIED` | SHA-256 `413c35287607f71ee55458266cc1a38557764ba4376d05adedef5aa6bb1a396d`. `apksigner` v2 verified. `adb` had no devices. `release-verify.sh` not run. CI still builds **debug** APKs. |
@@ -100,7 +102,7 @@ P1 is **not** fully PASS-or-excepted. Even if it were, P0 failure still blocks f
 
 | ID | Issue | Severity | Impact | Workaround | Blocks normal evaluation? | Post-freeze priority |
 |----|--------|----------|--------|------------|---------------------------|----------------------|
-| B1 | Hardware matrix empty; no install of RC | P0 | Cannot claim testable beta on devices | Run [HARDWARE_TEST_RUNBOOK.md](./HARDWARE_TEST_RUNBOOK.md) | **Yes** | Freeze-blocking (not post-freeze) |
+| B1 | Hardware matrix empty; no install of RC | P0 | Cannot claim testable beta on devices | Run [HARDWARE_TEST_RUNBOOK.md](../HARDWARE_TEST_RUNBOOK.md) | **Yes** | Freeze-blocking (not post-freeze) |
 | B2 | No two-phone share proof | P0 | Offline distribution claim unproven | P2P-MT on two phones | **Yes** | Freeze-blocking |
 | B3 | No Gitleaks URL on freeze SHA | P0 | History leak unknown | Green `secret-scan.yml` | **Yes** (public freeze) | Freeze-blocking |
 | B4 | No CI job URLs for candidate SHA | P0 | Cannot claim tests passed | RFB-TEST-01 | **Yes** for G5/G9 | Freeze-blocking |
@@ -119,14 +121,14 @@ P1 is **not** fully PASS-or-excepted. Even if it were, P0 failure still blocks f
 
 These are **product/threat-model limits**, not freeze P0 bugs, **if** public copy stays honest:
 
-- Not Signal-class metadata privacy; not Tor; not a whistleblower tool ([THREAT_MODEL.md](./THREAT_MODEL.md) §2.1).
+- Not Signal-class metadata privacy; not Tor; not a whistleblower tool ([THREAT_MODEL.md](../THREAT_MODEL.md) §2.1).
 - Relay sees IP; mesh copies not centrally erasable (residuals R2, R5, R6).
 - MeshCoin is preview utility, not money (R3; SD-011).
 - WebView is not a security boundary (R4).
 - Group PSK (R9); physical/root device access (TM §5.3).
 - Samsung **untested** (limitation, not a test pass).
 - Play Store not in this freeze (§2.3).
-- Desktop Tauri / Play AAB not fully reproducible ([RELEASE_INTEGRITY.md](./RELEASE_INTEGRITY.md) §7).
+- Desktop Tauri / Play AAB not fully reproducible ([RELEASE_INTEGRITY.md](../RELEASE_INTEGRITY.md) §7).
 - iOS not shipping.
 
 **Not** accepted as “limitations” that waive P0: empty hardware matrix, unproven phone-to-phone, missing secret-scan, unpublished/uninstalled RC, contradictory BLE pocket-mesh copy.
@@ -135,13 +137,13 @@ These are **product/threat-model limits**, not freeze P0 bugs, **if** public cop
 
 ## 5. Security statement
 
-Mycena has an **internal** freeze security note ([SECURITY_RELEASE_REVIEW.md](./SECURITY_RELEASE_REVIEW.md)) and a threat model. **No external security audit has been commissioned or completed.**
+Mycena has an **internal** freeze security note ([SECURITY_RELEASE_REVIEW.md](../SECURITY_RELEASE_REVIEW.md)) and a threat model. **No external security audit has been commissioned or completed.**
 
 The project **does not** claim: formal audit, production-grade security, military-grade protection, guaranteed anonymity, or that compromise is impossible.
 
 What is in evidence: selected mitigations exist in code (unsigned `Data` drop, fail-closed chat without enc key, sideload bundle signature, `allowBackup=false`) with **unit tests for some** and **no independent review**. Metadata, relay IP, Sybil MeshCoin, and WebView residuals are **accepted for preview**, not solved.
 
-Report vulnerabilities privately: [private vulnerability reporting](https://github.com/mycena-project/Mycena/security/advisories/new) ([SECURITY.md](../SECURITY.md)).
+Report vulnerabilities privately: [private vulnerability reporting](https://github.com/mycena-project/Mycena/security/advisories/new) ([SECURITY.md](../../SECURITY.md)).
 
 ---
 
@@ -157,7 +159,7 @@ Report vulnerabilities privately: [private vulnerability reporting](https://gith
 | Issue reporting | **Yes** | GitHub issues for bugs; security not public. |
 | Release artifacts | **No** | Local gitignored APK only; no GitHub Release; CI debug vs RC release. |
 | Known limitations | **Partial** | File exists; some rows contradict unverified hardware. |
-| Build instructions | **Yes** to attempt a build | [android/README.md](../android/README.md); UniFFI must be regenerated. |
+| Build instructions | **Yes** to attempt a build | [android/README.md](../../android/README.md); UniFFI must be regenerated. |
 
 G8 “stranger can clone, read limitations, report vulns, build” is **closer** than G10. Freeze still **not** approved.
 

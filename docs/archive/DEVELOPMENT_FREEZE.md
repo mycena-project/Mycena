@@ -1,6 +1,8 @@
 # Feature freeze (policy lock)
 
-> **Ended 2026-11-25.** The stabilisation freeze below ran from 2026-08-29 to 2026-11-25 and is kept as a record. Current plan: [ROADMAP.md](./ROADMAP.md).
+**Archived record.** Kept so the evidence stays readable. Current plan: [ROADMAP.md](../ROADMAP.md). Current limits: [KNOWN_LIMITATIONS.md](../KNOWN_LIMITATIONS.md).
+
+> **Ended 2026-11-25.** The stabilisation freeze below ran from 2026-08-29 to 2026-11-25 and is kept as a record. Current plan: [ROADMAP.md](../ROADMAP.md).
 
 **Freeze date:** 2026-08-29
 **Status:** **Public Technical Beta — Feature Development Frozen, Release Validation Ongoing** — **with exceptions**
@@ -38,13 +40,13 @@ This is a **feature-development policy freeze**: stop feature expansion so the t
 | Desktop Tauri | Experimental; not a freeze hardware target |
 | iOS | Not shipping |
 
-**Verified devices for this freeze:** **Pixel 6 partial** (see [HARDWARE_TEST_MATRIX.md](./HARDWARE_TEST_MATRIX.md)). All other rows remain `unrun`. Do not list “API 26+” or other models as freeze-tested.
+**Verified devices for this freeze:** **Pixel 6 partial** (see [HARDWARE_TEST_MATRIX.md](../HARDWARE_TEST_MATRIX.md)). All other rows remain `unrun`. Do not list “API 26+” or other models as freeze-tested.
 
 ---
 
 ## Known limitations
 
-Read [KNOWN_LIMITATIONS.md](./KNOWN_LIMITATIONS.md) and [BETA_SECURITY_ASSESSMENT.md](./BETA_SECURITY_ASSESSMENT.md). In short:
+Read [KNOWN_LIMITATIONS.md](../KNOWN_LIMITATIONS.md) and [BETA_SECURITY_ASSESSMENT.md](../BETA_SECURITY_ASSESSMENT.md). In short:
 
 - Not Signal; not anonymous; not a whistleblower or emergency-services product.
 - Metadata and relay IPs are visible on default paths.
@@ -119,5 +121,5 @@ Un-freeze is a **conscious** roadmap increment, not silent `feat:` commits.
 ## Related
 
 - [RELEASE_FREEZE_PLAN.md](./RELEASE_FREEZE_PLAN.md) §7
-- [SECURITY.md](../SECURITY.md) — `github.com/mycena-project/Mycena/security/advisories/new`
-- [CONTRIBUTING.md](../CONTRIBUTING.md)
+- [SECURITY.md](../../SECURITY.md) — `github.com/mycena-project/Mycena/security/advisories/new`
+- [CONTRIBUTING.md](../../CONTRIBUTING.md)

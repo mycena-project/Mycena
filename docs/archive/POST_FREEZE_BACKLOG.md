@@ -1,5 +1,7 @@
 # Post-freeze backlog
 
+**Archived record.** Kept so the evidence stays readable. Current plan: [ROADMAP.md](../ROADMAP.md). Current limits: [KNOWN_LIMITATIONS.md](../KNOWN_LIMITATIONS.md).
+
 **Created:** 2026-08-29
 **Context:** Policy freeze **APPROVED WITH EXCEPTIONS** ([DEVELOPMENT_FREEZE.md](./DEVELOPMENT_FREEZE.md)). Technical P0 device/CI evidence is still incomplete.
 
@@ -7,7 +9,7 @@ This file holds work that **must not be treated as freeze P0** (plan §2.2 / §4
 
 **Do not** park freeze P0s here. Those remain in [RELEASE_FREEZE_BACKLOG.md](./RELEASE_FREEZE_BACKLOG.md) as **allowed freeze work** (device proof, CI, honesty), not as feature work.
 
-**Does not replace:** [WORK_REMAINING.md](./WORK_REMAINING.md), [SECURITY_ROADMAP.md](./SECURITY_ROADMAP.md), [DISASTER_MESH_ROADMAP.md](./DISASTER_MESH_ROADMAP.md), [PRE_RELEASE_GAPS.md](./PRE_RELEASE_GAPS.md).
+**Does not replace:** [WORK_REMAINING.md](./WORK_REMAINING.md), [SECURITY_ROADMAP.md](../SECURITY_ROADMAP.md), [DISASTER_MESH_ROADMAP.md](../DISASTER_MESH_ROADMAP.md), [PRE_RELEASE_GAPS.md](./PRE_RELEASE_GAPS.md).
 
 ---
 

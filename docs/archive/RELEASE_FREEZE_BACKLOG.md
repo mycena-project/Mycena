@@ -1,5 +1,7 @@
 # Mycena Release Freeze Implementation Backlog
 
+**Archived record.** Kept so the evidence stays readable. Current plan: [ROADMAP.md](../ROADMAP.md). Current limits: [KNOWN_LIMITATIONS.md](../KNOWN_LIMITATIONS.md).
+
 **Reconciled:** 2026-08-29 against current source, tests, and freeze docs. Do **not** treat older planning notes as evidence.
 **Created:** 2026-08-29
 **Based on:** [RELEASE_FREEZE_PLAN.md](./RELEASE_FREEZE_PLAN.md), [RELEASE_FREEZE_AUDIT.md](./RELEASE_FREEZE_AUDIT.md) (SHA `fb32b1e`)
@@ -34,7 +36,7 @@ Do **not** use bare `done` when runtime or hardware evidence is still required.
 
 **PERM-01** is an alias of **RFB-P2P-02** (`DONE_TESTED` for JVM permission lists; device UNVERIFIED).
 
-**2026-08-29 phone-to-phone code:** share helpers are in source. **No hardware G3/G4 run.** Manual IDs: [PHONE_TO_PHONE_MANUAL_TEST.md](./PHONE_TO_PHONE_MANUAL_TEST.md).
+**2026-08-29 phone-to-phone code:** share helpers are in source. **No hardware G3/G4 run.** Manual IDs: [PHONE_TO_PHONE_MANUAL_TEST.md](../PHONE_TO_PHONE_MANUAL_TEST.md).
 
 **Audit cross-ref:** IDs like `AUD-P2P-02` point at [RELEASE_FREEZE_AUDIT.md](./RELEASE_FREEZE_AUDIT.md).
 
@@ -532,7 +534,7 @@ Same work as **RFB-P2P-02**. Track progress there. Do not duplicate implementati
 | **Acceptance criteria** | Plan G4 pass criteria (a) or (b). |
 | **Evidence required** | Model + One UI version + results, or limitation paragraph. |
 | **Status** | `DONE_STATIC` — option (b) published: KNOWN_LIMITATIONS Samsung **not hardware-verified**. Option (a) device table: UNVERIFIED. Not a G4 pass. |
-| **Implementation record** | 2026-08-29: [SAMSUNG_STABILITY_AUDIT.md](./SAMSUNG_STABILITY_AUDIT.md); KNOWN_LIMITATIONS now states Samsung is **not hardware-verified** (option b until a device table exists). Static crash hardening is **not** a G4 pass. |
+| **Implementation record** | 2026-08-29: [SAMSUNG_STABILITY_AUDIT.md](../SAMSUNG_STABILITY_AUDIT.md); KNOWN_LIMITATIONS now states Samsung is **not hardware-verified** (option b until a device table exists). Static crash hardening is **not** a G4 pass. |
 | **Test result** | No Samsung device in this task. |
 | **Remaining device verification** | Audit OEM-MT-03, 06, 07 plus G4 table **or** keep the published exception. |
 | **Evidence still required** | Named model + One UI + SHA, or accept limitation (b) at freeze sign-off. |
@@ -563,14 +565,14 @@ Same work as **RFB-P2P-02**. Track progress there. Do not duplicate implementati
 | **Release gate** | G4 |
 | **Problem statement** | Static mitigations must not be confused with device proof. |
 | **Current behavior** | Code: ContextCompat receivers, null-safe P2P, BLE SecurityException, API 34 FGS type, start-failure UI, stability logs. |
-| **Desired behavior** | Fill OEM-MT-01–09 **and** [HARDWARE_TEST_MATRIX.md](./HARDWARE_TEST_MATRIX.md) Samsung rows on a named Galaxy **or** keep VERIFIED ON REAL SAMSUNG HARDWARE empty. |
-| **Affected components/files** | Evidence; [SAMSUNG_STABILITY_AUDIT.md](./SAMSUNG_STABILITY_AUDIT.md) |
+| **Desired behavior** | Fill OEM-MT-01–09 **and** [HARDWARE_TEST_MATRIX.md](../HARDWARE_TEST_MATRIX.md) Samsung rows on a named Galaxy **or** keep VERIFIED ON REAL SAMSUNG HARDWARE empty. |
+| **Affected components/files** | Evidence; [SAMSUNG_STABILITY_AUDIT.md](../SAMSUNG_STABILITY_AUDIT.md) |
 | **Dependencies** | RFB-OEM-01. |
 | **Implementation notes** | Do not mark hardware verified without logcat + model. |
 | **Verification method** | Audit manual table. |
 | **Acceptance criteria** | Each OEM-MT row pass / fail-with-limitation / skip-with-disposition. |
 | **Evidence required** | Filled table. |
-| **Status** | `UNVERIFIED` — static hardening in tree ([SAMSUNG_STABILITY_AUDIT.md](./SAMSUNG_STABILITY_AUDIT.md)); OEM-MT rows unrun. |
+| **Status** | `UNVERIFIED` — static hardening in tree ([SAMSUNG_STABILITY_AUDIT.md](../SAMSUNG_STABILITY_AUDIT.md)); OEM-MT rows unrun. |
 | **Implementation record** | 2026-08-29: static hardening + `MycenaStability` logs exist; OEM-MT table in the audit is unfilled. Additional null-safe BLE/NSD/location service casts and BLE stop `SecurityException` handling landed the same day. |
 | **Test result** | No Samsung device in this task. |
 
@@ -687,10 +689,10 @@ Same work as **RFB-P2P-02**. Track progress there. Do not duplicate implementati
 | **Affected components/files** | `android/README.md` or `docs/OFFLINE_DISTRIBUTION.md`; evidence |
 | **Dependencies** | RFB-REL-01 (which key the freeze APK uses). |
 | **Implementation notes** | Do not add in-app updater. |
-| **Verification method** | `adb install -r` on one device (HV-16 / HV-17 in [HARDWARE_TEST_RUNBOOK.md](./HARDWARE_TEST_RUNBOOK.md)). |
+| **Verification method** | `adb install -r` on one device (HV-16 / HV-17 in [HARDWARE_TEST_RUNBOOK.md](../HARDWARE_TEST_RUNBOOK.md)). |
 | **Acceptance criteria** | Written disposition + one test. |
 | **Evidence required** | Command output + data still present or wiped as documented. |
-| **Status** | `DONE_STATIC` (docs) — keep-vs-wipe table in [OFFLINE_DISTRIBUTION.md](./OFFLINE_DISTRIBUTION.md). Device `adb install -r`: UNVERIFIED. |
+| **Status** | `DONE_STATIC` (docs) — keep-vs-wipe table in [OFFLINE_DISTRIBUTION.md](../OFFLINE_DISTRIBUTION.md). Device `adb install -r`: UNVERIFIED. |
 
 ---
 
@@ -741,7 +743,7 @@ Same work as **RFB-P2P-02**. Track progress there. Do not duplicate implementati
 | **Priority** | P1 |
 | **Release gate** | G5 / G7 |
 | **Problem statement** | Audit PASS on code; freeze SHA must still run them. |
-| **Current behavior** | `sd030_unsigned_drop.rs`; `enc_key_not_yet_exchanged` / `send_chat_encrypted_requires_peer_key` in app crate; budget CI security regression job exists. **2026-08-29 local run** recorded in [SECURITY_RELEASE_REVIEW.md](./SECURITY_RELEASE_REVIEW.md). Freeze SHA **CI job URL** still missing. |
+| **Current behavior** | `sd030_unsigned_drop.rs`; `enc_key_not_yet_exchanged` / `send_chat_encrypted_requires_peer_key` in app crate; budget CI security regression job exists. **2026-08-29 local run** recorded in [SECURITY_RELEASE_REVIEW.md](../SECURITY_RELEASE_REVIEW.md). Freeze SHA **CI job URL** still missing. |
 | **Desired behavior** | Freeze SHA log includes those tests (or nextest workspace run covering them). |
 | **Affected components/files** | Evidence; no code unless tests were dropped from CI. |
 | **Dependencies** | RFB-TEST-01. |
@@ -763,14 +765,14 @@ Same work as **RFB-P2P-02**. Track progress there. Do not duplicate implementati
 | **Release gate** | G6 |
 | **Problem statement** | Plan §5.1 template empty. Cannot claim testable beta. |
 | **Current behavior** | Pixel 6 battery only. |
-| **Desired behavior** | Rows: HV-01–20 in [HARDWARE_TEST_MATRIX.md](./HARDWARE_TEST_MATRIX.md) (includes A2-1, A2-2 if relay available, A2-5, B1, G3 share, Panic, Reinstall; G4 Samsung or skip). Device, OS, SHA, pass/fail, logs/hashes. |
-| **Affected components/files** | [HARDWARE_TEST_MATRIX.md](./HARDWARE_TEST_MATRIX.md); optional `docs/freeze-evidence/` summary |
+| **Desired behavior** | Rows: HV-01–20 in [HARDWARE_TEST_MATRIX.md](../HARDWARE_TEST_MATRIX.md) (includes A2-1, A2-2 if relay available, A2-5, B1, G3 share, Panic, Reinstall; G4 Samsung or skip). Device, OS, SHA, pass/fail, logs/hashes. |
+| **Affected components/files** | [HARDWARE_TEST_MATRIX.md](../HARDWARE_TEST_MATRIX.md); optional `docs/freeze-evidence/` summary |
 | **Dependencies** | P0 code: P2P-*, NET-01, PERS-01, APK-01/02, REL-01 artifact. |
-| **Implementation notes** | Procedure: [HARDWARE_TEST_RUNBOOK.md](./HARDWARE_TEST_RUNBOOK.md). Capture: `./scripts/android/capture-freeze-evidence.sh`. Also mvp-smoke-test Phase A/B. Two physical phones required for G3/LAN. The **empty template is not a G6 pass**. |
+| **Implementation notes** | Procedure: [HARDWARE_TEST_RUNBOOK.md](../HARDWARE_TEST_RUNBOOK.md). Capture: `./scripts/android/capture-freeze-evidence.sh`. Also mvp-smoke-test Phase A/B. Two physical phones required for G3/LAN. The **empty template is not a G6 pass**. |
 | **Verification method** | Plan evidence rules (no “looks good”). |
 | **Acceptance criteria** | Every in-scope scenario pass / fail-with-limitation / skip-with-disposition. |
 | **Evidence required** | Filled table. |
-| **Status** | `UNVERIFIED` — [HARDWARE_TEST_MATRIX.md](./HARDWARE_TEST_MATRIX.md) all rows `unrun`. |
+| **Status** | `UNVERIFIED` — [HARDWARE_TEST_MATRIX.md](../HARDWARE_TEST_MATRIX.md) all rows `unrun`. |
 
 ### RFB-HW-02 — LEVEL0 A2 manual sign-off
 
@@ -854,7 +856,7 @@ Same work as **RFB-P2P-02**. Track progress there. Do not duplicate implementati
 | **Priority** | P1 |
 | **Release gate** | G7 |
 | **Problem statement** | Audit is G1 inventory, not a TM reviewer-checklist sign-off. |
-| **Current behavior** | [SECURITY_RELEASE_REVIEW.md](./SECURITY_RELEASE_REVIEW.md) dated 2026-08-29 vs HEAD `fb32b1e`. |
+| **Current behavior** | [SECURITY_RELEASE_REVIEW.md](../SECURITY_RELEASE_REVIEW.md) dated 2026-08-29 vs HEAD `fb32b1e`. |
 | **Desired behavior** | One dated page: snapshot of SECURITY_DEBT_REGISTER, P0 mitigations not regressed (point at TEST-03), preview MXC still preview, no new Critical for preview product. |
 | **Affected components/files** | Short `docs/` note or section in freeze-evidence |
 | **Dependencies** | RFB-TEST-01, RFB-TEST-03. |
@@ -862,7 +864,7 @@ Same work as **RFB-P2P-02**. Track progress there. Do not duplicate implementati
 | **Verification method** | Checklist against THREAT_MODEL **§9** items in scope. |
 | **Acceptance criteria** | Plan G7 pass criteria for internal review. |
 | **Evidence required** | Dated SHA + register date. |
-| **Status** | `DONE_STATIC` — [SECURITY_RELEASE_REVIEW.md](./SECURITY_RELEASE_REVIEW.md) dated 2026-08-29. G7 gate still not passed. |
+| **Status** | `DONE_STATIC` — [SECURITY_RELEASE_REVIEW.md](../SECURITY_RELEASE_REVIEW.md) dated 2026-08-29. G7 gate still not passed. |
 
 ### RFB-SEC-03 — External review scheduled or explicitly deferred
 
@@ -1014,7 +1016,7 @@ Same work as **RFB-P2P-02**. Track progress there. Do not duplicate implementati
 | **Verification method** | `apksigner verify` / `jarsigner` shows expected cert. |
 | **Acceptance criteria** | Artifact type matches docs; installs on one matrix device. |
 | **Evidence required** | Decision note + APK cert + SHA256. |
-| **Status** | `DONE_STATIC` — Decision: freeze/phone-to-phone uses **Technical Beta** (`assembleRelease` + local JKS, `scripts/build-technical-beta-apk.sh`). Development remains `assembleDebug`. Play AAB unchanged. CI `reproducible-build.sh` still debug (not this artifact). Install smoke **UNVERIFIED**. See [TECHNICAL_BETA_ARTIFACT.md](./TECHNICAL_BETA_ARTIFACT.md). |
+| **Status** | `DONE_STATIC` — Decision: freeze/phone-to-phone uses **Technical Beta** (`assembleRelease` + local JKS, `scripts/build-technical-beta-apk.sh`). Development remains `assembleDebug`. Play AAB unchanged. CI `reproducible-build.sh` still debug (not this artifact). Install smoke **UNVERIFIED**. See [TECHNICAL_BETA_ARTIFACT.md](../TECHNICAL_BETA_ARTIFACT.md). |
 
 ### RFB-REL-02 — Cut freeze RC tag with hashes
 
@@ -1102,17 +1104,17 @@ Do not implement as freeze work: iOS ship, Tor/Nym, MLS, hardware-bound identity
 ### Phase 5 — Hardware (G3/G4/G6)
 
 **Does:** RFB-HW-01, HW-02, HW-03 or keep DOC-05, NET-02, PERS-02, PERS-04, OEM-01, OEM-02, OEM-03.
-**Harness (done, not a gate pass):** RFB-HW-04 — [HARDWARE_TEST_RUNBOOK.md](./HARDWARE_TEST_RUNBOOK.md).
+**Harness (done, not a gate pass):** RFB-HW-04 — [HARDWARE_TEST_RUNBOOK.md](../HARDWARE_TEST_RUNBOOK.md).
 **Unlocks:** G3 pass, G4 pass or exception, G6 matrix.
 **Depends on:** Phase 2 (share), Phase 3 (artifact to install), Phase 4 preferred so SHA is known.
-**Verified by:** Filled [HARDWARE_TEST_MATRIX.md](./HARDWARE_TEST_MATRIX.md); LEVEL0 A2; Samsung (a) or (b).
+**Verified by:** Filled [HARDWARE_TEST_MATRIX.md](../HARDWARE_TEST_MATRIX.md); LEVEL0 A2; Samsung (a) or (b).
 
 ### Phase 6 — Security / hygiene / RC / freeze
 
 **Does:** RFB-SEC-01, SEC-02, SEC-03 (docs `done` 2026-08-29 — residuals unsigned-accepted, internal review page, external review deferred), SC-02, HYG-01, HYG-03, REL-02, REL-03. SEC-04 and SC-01 remain **open**.
 **Unlocks:** G7, G8, G9, G10.
 **Depends on:** Phase 5 (or documented HW exceptions); Phase 4.
-**Verified by:** Residuals disposition; TM **§9** note ([SECURITY_RELEASE_REVIEW.md](./SECURITY_RELEASE_REVIEW.md)); CI_PUBLIC_TRANSITION; tag + hashes; plan §8. **G7 not passed.**
+**Verified by:** Residuals disposition; TM **§9** note ([SECURITY_RELEASE_REVIEW.md](../SECURITY_RELEASE_REVIEW.md)); CI_PUBLIC_TRANSITION; tag + hashes; plan §8. **G7 not passed.**
 
 ---
 

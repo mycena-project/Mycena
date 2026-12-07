@@ -100,19 +100,35 @@ jobs:
         run: |
           npx --yes markdownlint-cli2@0.17.2 "README*.md" "docs/**/*.md" "**/*.md" \
             "!**/node_modules/**" "!**/target/**" "!fuzz/corpus/**"
-      - name: Check internal doc links (basic)
+      - name: Check internal doc links
         run: |
           set -euo pipefail
-          for f in docs/*.md; do
-            [ -f "$f" ] || continue
-            { grep -oE '\]\(\./[^)]+\)' "$f" || true; } | sed 's/](\(\.\/[^)]*\))/\1/' | while read -r link; do
-              target="docs/${link#./}"
-              if [[ "$link" == *.md ]] && [ ! -f "$target" ]; then
-                echo "::error file=$f::broken relative link: $link"
-                exit 1
-              fi
-            done
-          done
+          python3 - << 'PY'
+          import pathlib, re, sys
+          root = pathlib.Path(".")
+          skip = {"node_modules", "target", "corpus"}
+          link_re = re.compile(r"\[[^\]]*\]\(([^)\s]+)")
+          ref_re = re.compile(r"^\s*\[[^\]]+\]:\s+(\S+)", re.M)
+          errors = 0
+          for f in root.rglob("*.md"):
+              if set(f.parts) & skip:
+                  continue
+              parts = f.read_text().split("```")
+              visible = "\n".join(parts[i] for i in range(0, len(parts), 2))
+              urls = link_re.findall(visible) + ref_re.findall(visible)
+              for url in urls:
+                  raw = url.strip()
+                  if raw.startswith(("http://", "https://", "mailto:", "#")):
+                      continue
+                  path = raw.split("#", 1)[0].split("?", 1)[0]
+                  if not path.endswith(".md") or path.startswith("/"):
+                      continue
+                  if not (f.parent / path).resolve().is_file():
+                      print(f"::error file={f.as_posix()}::broken relative link: {raw}")
+                      errors += 1
+          if errors:
+              sys.exit(1)
+          PY
 
   rust-budget:
     needs: [changes, meta]

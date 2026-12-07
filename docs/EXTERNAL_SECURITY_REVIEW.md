@@ -2,7 +2,7 @@
 
 **Status:** **Not commissioned.** This file is a briefing pack, not evidence of a completed audit. **No external security review has occurred.**
 
-**GitHub-only technical beta (2026-08-29):** external review is **explicitly deferred** (owner: Mycena maintainers). It is **not** scheduled. Play Store / wide public beta still requires scheduling per [PRE_RELEASE_GAPS.md](./PRE_RELEASE_GAPS.md). Internal freeze review: [SECURITY_RELEASE_REVIEW.md](./SECURITY_RELEASE_REVIEW.md) (not a substitute for this pack’s signed deliverable).
+**GitHub-only technical beta (2026-08-29):** external review is **explicitly deferred** (owner: Mycena maintainers). It is **not** scheduled. Play Store / wide public beta still requires scheduling per [PRE_RELEASE_GAPS.md](./archive/PRE_RELEASE_GAPS.md). Internal freeze review: [SECURITY_RELEASE_REVIEW.md](./SECURITY_RELEASE_REVIEW.md) (not a substitute for this pack’s signed deliverable).
 
 **Threat model version:** [THREAT_MODEL.md](./THREAT_MODEL.md) **v1.1** (July 2026). Reviewer checklist is **§9** (the freeze plan’s “§8 checklist” is the mapping table in TM §8).
 

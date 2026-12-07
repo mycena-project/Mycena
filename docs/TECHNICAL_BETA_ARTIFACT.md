@@ -6,7 +6,7 @@ It is **not** official, **not** tagged, and **not** published.
 Canonical build: `./scripts/build-technical-beta-apk.sh`
 Local output (gitignored): `artifacts/technical-beta/`
 Phone-to-phone: [OFFLINE_DISTRIBUTION.md](./OFFLINE_DISTRIBUTION.md)
-G9 notes: [RELEASE_CANDIDATE.md](./RELEASE_CANDIDATE.md)
+G9 notes: [RELEASE_CANDIDATE.md](./archive/RELEASE_CANDIDATE.md)
 
 ---
 

@@ -1,5 +1,7 @@
 # Implementation status — last four prompts (2026-07-05)
 
+**Archived record.** Kept so the evidence stays readable. Current plan: [ROADMAP.md](../ROADMAP.md). Current limits: [KNOWN_LIMITATIONS.md](../KNOWN_LIMITATIONS.md).
+
 Audit of the four most recent feature prompts in the Mycena session. Use this as the checklist for what shipped in commit `3eac036` and the follow-up commit on the same date.
 
 ---

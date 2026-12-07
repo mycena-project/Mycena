@@ -11,7 +11,7 @@ over many hops, a stable second radio link on phones from several manufacturers,
 offline use, an emergency interface that works under stress, and field exercises with real
 devices. About half of the time goes to people rather than code: partner groups, user tests,
 exercises and a guide for helpers (see [Working with users](#working-with-users)). Status is updated here as work lands; limits stay documented in
-[KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md). Earlier, completed phases: [ROADMAP_2026_H1.md](ROADMAP_2026_H1.md).
+[KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md). Earlier, completed phases: [ROADMAP_2026_H1.md](archive/ROADMAP_2026_H1.md).
 
 | # | Milestone | Months | Status |
 |---|-----------|--------|--------|

@@ -1,12 +1,14 @@
 # P0 implementation queue (before hardware validation)
 
+**Archived record.** Kept so the evidence stays readable. Current plan: [ROADMAP.md](../ROADMAP.md). Current limits: [KNOWN_LIMITATIONS.md](../KNOWN_LIMITATIONS.md).
+
 **Date:** 2026-08-29
 **Does not replace:** [RELEASE_FREEZE_BACKLOG.md](./RELEASE_FREEZE_BACKLOG.md) (full freeze inventory).
 **Implementation record:** A–C closed 2026-08-29. Hardware validation (section D) has **not** been performed.
 
 This queue was the work that had to be **implemented** (code, build, or tester-truth docs) before **hardware validation only**.
 
-It is **not** a G9/G10 pass list. CI URLs, git tags, public launch, Samsung idle, two-phone share, and filling [HARDWARE_TEST_MATRIX.md](./HARDWARE_TEST_MATRIX.md) remain **out of this queue**.
+It is **not** a G9/G10 pass list. CI URLs, git tags, public launch, Samsung idle, two-phone share, and filling [HARDWARE_TEST_MATRIX.md](../HARDWARE_TEST_MATRIX.md) remain **out of this queue**.
 
 ---
 
@@ -70,7 +72,7 @@ Required to produce a **valid hardware-test artifact**. Not a git tag. GitHub `r
 | **Current state** | `DONE_STATIC` (2026-08-29, rebuilt after PERS-01) |
 | **Files changed** | `scripts/build-technical-beta-apk.sh`; `android/app/build.gradle.kts`; `android/build.sh`; `ShareApkArtifact.kt` + share UI/ViewModel; `WifiDirectSharer.kt` landing copy; docs listed in §C; `Makefile` `android-technical-beta` |
 | **Implementation status** | Technical Beta = `assembleRelease` + local JKS. Development = `assembleDebug`. Play AAB unchanged. Share refuses debug/split/incomplete. |
-| **Tests run** | `./gradlew testDebugUnitTest` SUCCESS. `./scripts/build-technical-beta-apk.sh` VERIFY_OK. Hashes in [TECHNICAL_BETA_ARTIFACT_VERIFICATION.md](./TECHNICAL_BETA_ARTIFACT_VERIFICATION.md). |
+| **Tests run** | `./gradlew testDebugUnitTest` SUCCESS. `./scripts/build-technical-beta-apk.sh` VERIFY_OK. Hashes in [TECHNICAL_BETA_ARTIFACT_VERIFICATION.md](../TECHNICAL_BETA_ARTIFACT_VERIFICATION.md). |
 | **Artifact** | `artifacts/technical-beta/mycena-0.1.75-technical-beta-android.apk` — SHA-256 `276e653ee6c128445a83b133bf98c9b3b83a306fc461859f4fbb6a9dacf11678`; cert SHA-256 `536d0992d3f13825b5fdeaf8ef3a7193a1d8045fd3754218a76f609eba6eeb9e`; BLAKE3 `1fc9246508f73fb44d698018c1d4b36264d440421e8efd033264328bf7953ac0`. Not tagged. Not published. |
 | **Tests not run** | Hardware install; two-phone share |
 | **Remaining hardware verification** | `adb install` of the Technical Beta APK (HV-01); G3 share |
@@ -114,7 +116,7 @@ Only corrections that affect **truthful release status** or **testability** (wha
 |-------|---------|
 | **ID** | RFB-PERS-04 (documentation slice only) |
 | **Current state** | `DONE_STATIC` (docs; verified 2026-08-29, no rewrite); device UNVERIFIED |
-| **Files changed** | none this pass — [OFFLINE_DISTRIBUTION.md](./OFFLINE_DISTRIBUTION.md) reinstall / signing keys table already covers same Technical Beta key keep, uninstall wipe, and Debug ↔ Technical Beta ↔ Play cannot update in place |
+| **Files changed** | none this pass — [OFFLINE_DISTRIBUTION.md](../OFFLINE_DISTRIBUTION.md) reinstall / signing keys table already covers same Technical Beta key keep, uninstall wipe, and Debug ↔ Technical Beta ↔ Play cannot update in place |
 | **Implementation status** | Written disposition exists and matches current artifact policy. |
 | **Tests run** | Doc review |
 | **Tests not run** | HV-17 uninstall/reinstall |

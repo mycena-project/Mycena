@@ -1,11 +1,13 @@
 # Public repository readiness audit
 
+**Archived record.** Kept so the evidence stays readable. Current plan: [ROADMAP.md](../ROADMAP.md). Current limits: [KNOWN_LIMITATIONS.md](../KNOWN_LIMITATIONS.md).
+
 **Date:** 2026-08-29
 **HEAD:** `fb32b1e5c89b318e14b1adc2a76b7dcefac6b3ec` (`main`)
 **Scope:** Mycena git tree (`origin`: `https://github.com/mycena-project/Mycena.git`). This workspace also contains **uncommitted** freeze/hygiene diffs; findings below distinguish **tracked HEAD** vs **this working tree**.
 **Method:** `git ls-files`, pattern search (keys/tokens/paths), history `git log -S` for PEM headers, license/docs review, `cargo check -p mycena-core --locked`. Gitleaks Action exists but **no job URL** was recorded for this SHA. GitHub visibility was **not** confirmed (`gh repo view` failed in this environment).
 
-**Does not replace:** [CI_PUBLIC_TRANSITION.md](./CI_PUBLIC_TRANSITION.md) (day-of switch), [RELEASE_FREEZE_PLAN.md](./RELEASE_FREEZE_PLAN.md) G8.
+**Does not replace:** [CI_PUBLIC_TRANSITION.md](../CI_PUBLIC_TRANSITION.md) (day-of switch), [RELEASE_FREEZE_PLAN.md](./RELEASE_FREEZE_PLAN.md) G8.
 
 ---
 
@@ -67,7 +69,7 @@ Severity: **Critical** = credential in git; **High** = likely leak or legal bloc
 | BLE pocket mesh | README now **not hardware-verified**; hardware matrix empty. |
 | Planned-as-done | Freeze §11 still has open contradictions (G1 / RFB-DOC-01). Do not treat LEVEL0 A2 as signed off. |
 
-Do **not** hide [KNOWN_LIMITATIONS.md](./KNOWN_LIMITATIONS.md) or the debt register.
+Do **not** hide [KNOWN_LIMITATIONS.md](../KNOWN_LIMITATIONS.md) or the debt register.
 
 ---
 
@@ -104,7 +106,7 @@ Missing private files required to build: **none** (SDK path is generated or `loc
 - OSS-Fuzz submission (blocked on public upstream; P2)
 - Full `cargo test --workspace` / Android APK / Gitleaks CLI
 - Disposing remaining freeze §11 rows (RFB-DOC-01)
-- Filling [HARDWARE_TEST_MATRIX.md](./HARDWARE_TEST_MATRIX.md)
+- Filling [HARDWARE_TEST_MATRIX.md](../HARDWARE_TEST_MATRIX.md)
 
 ---
 
@@ -112,7 +114,7 @@ Missing private files required to build: **none** (SDK path is generated or `loc
 
 1. **Commit and push** the snapshot you intend to publish (or accept that origin `fb32b1e` is the public tree).
 2. Green **Secret Scan** (`secret-scan.yml`) on that SHA — RFB-SEC-04. If Gitleaks hits history, rotate and remediate before Public.
-3. Fill [CI_PUBLIC_TRANSITION.md](./CI_PUBLIC_TRANSITION.md) day-of (or waiver). Set **`MYCENA_CI_TIER=full`** when public, or write that budget mode remains with impact.
+3. Fill [CI_PUBLIC_TRANSITION.md](../CI_PUBLIC_TRANSITION.md) day-of (or waiver). Set **`MYCENA_CI_TIER=full`** when public, or write that budget mode remains with impact.
 4. Enable **Dependabot** in GitHub settings (file is ready) **or** document leaving it off.
 5. Keep Samsung/BLE claims limited until hardware evidence exists.
 6. Optional but G8-adjacent: stranger clone + `./android/build.sh` (or Docker) smoke.

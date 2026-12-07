@@ -24,4 +24,4 @@
 | **Full 520-node libp2p soak** | 2 — infra | Sim uses analytical model; optional nightly job |
 | **GPS-derived geohash** | 1 — product | Manual prefix UX shipped; auto-location is a separate decision |
 
-See [WORK_REMAINING.md](./WORK_REMAINING.md).
+See [WORK_REMAINING.md](./archive/WORK_REMAINING.md).

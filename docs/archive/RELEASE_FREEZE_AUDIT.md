@@ -1,5 +1,7 @@
 # Mycena Release Freeze Audit (G1)
 
+**Archived record.** Kept so the evidence stays readable. Current plan: [ROADMAP.md](../ROADMAP.md). Current limits: [KNOWN_LIMITATIONS.md](../KNOWN_LIMITATIONS.md).
+
 **Audit date:** 2026-08-29
 **Repository SHA audited:** `fb32b1e5c89b318e14b1adc2a76b7dcefac6b3ec` (`fb32b1e Free disk on rust-budget so hosted runners can link tests.`)
 **Plan:** [RELEASE_FREEZE_PLAN.md](./RELEASE_FREEZE_PLAN.md)
@@ -40,7 +42,7 @@ Status vocabulary: `PASS` · `PARTIAL` · `FAIL` · `UNVERIFIED` · `NOT APPLICA
 |-------|--------|
 | **Requirement** | Dated inventory; §11 contradictions disposed or explicitly kept. |
 | **Status** | `PARTIAL` |
-| **Evidence** | This file is the audit note. Crate map matches [architecture.md](./architecture.md) (13 workspace crates under `crates/`; **no** `mycena-android` crate despite `android-ci.yml` path filter). Share **is on `main`** (see §4); stash `wip: android share` still exists — C6 is **not** “share only in stash.” §11 items are **not** disposed (no owner/decision). Layer-boundary script exists: `scripts/check-layer-boundaries.sh` (CI invokes it; this audit did not re-run it). |
+| **Evidence** | This file is the audit note. Crate map matches [architecture.md](../architecture.md) (13 workspace crates under `crates/`; **no** `mycena-android` crate despite `android-ci.yml` path filter). Share **is on `main`** (see §4); stash `wip: android share` still exists — C6 is **not** “share only in stash.” §11 items are **not** disposed (no owner/decision). Layer-boundary script exists: `scripts/check-layer-boundaries.sh` (CI invokes it; this audit did not re-run it). |
 | **Relevant files** | this file; `docs/architecture.md`; `.github/workflows/android-ci.yml`; `docs/WIP-ANDROID-SHARE-STASH.md` |
 | **Risk** | Public docs still contradict BLE/share/StrongBox. |
 | **Recommended action** | Dispose each §11 row (fix doc, fix code, or accept). Diff stash vs `main` without applying it as a feature dump. |
@@ -79,7 +81,7 @@ Status vocabulary: `PASS` · `PARTIAL` · `FAIL` · `UNVERIFIED` · `NOT APPLICA
 |-------|--------|
 | **Requirement** | Named Samsung results **or** written “Samsung untested” exception in public limitations. |
 | **Status** | `FAIL` |
-| **Evidence** | Zero Samsung/One UI strings in Kotlin. No battery-optimization / ignore-battery intents. `WifiPauseHelper` comments “some OEMs.” [KNOWN_LIMITATIONS.md](./KNOWN_LIMITATIONS.md) does **not** say Samsung untested. Pixel 6 battery notes are not Samsung. |
+| **Evidence** | Zero Samsung/One UI strings in Kotlin. No battery-optimization / ignore-battery intents. `WifiPauseHelper` comments “some OEMs.” [KNOWN_LIMITATIONS.md](../KNOWN_LIMITATIONS.md) does **not** say Samsung untested. Pixel 6 battery notes are not Samsung. |
 | **Relevant files** | `WifiPauseHelper.kt`; `docs/BATTERY_PROFILING_RESULTS.md` |
 | **Risk** | One UI FGS kill / hotspot `INCOMPATIBLE_MODE` without documented fallback success. |
 | **Recommended action** | Test one Samsung phone **or** add explicit public exception. |
@@ -105,7 +107,7 @@ Status vocabulary: `PASS` · `PARTIAL` · `FAIL` · `UNVERIFIED` · `NOT APPLICA
 |-------|--------|
 | **Requirement** | Filled matrix (plan §5.1); A2 manual sign-off; BLE-air P1. |
 | **Status** | `FAIL` |
-| **Evidence** | Template in plan is empty. [LEVEL0_ROADMAP.md](./LEVEL0_ROADMAP.md) A2: “Done (doc) — **manual sign-off pending**.” [WORK_REMAINING.md](./WORK_REMAINING.md) still lists Mac+Pixel matrix and BLE airplane drill. Only hardware datapoint: Pixel 6 battery ([BATTERY_PROFILING_RESULTS.md](./BATTERY_PROFILING_RESULTS.md)) — not chat/share/panic. |
+| **Evidence** | Template in plan is empty. [LEVEL0_ROADMAP.md](../LEVEL0_ROADMAP.md) A2: “Done (doc) — **manual sign-off pending**.” [WORK_REMAINING.md](./WORK_REMAINING.md) still lists Mac+Pixel matrix and BLE airplane drill. Only hardware datapoint: Pixel 6 battery ([BATTERY_PROFILING_RESULTS.md](../BATTERY_PROFILING_RESULTS.md)) — not chat/share/panic. |
 | **Relevant files** | `docs/mvp-smoke-test.md`; `docs/LEVEL0_ROADMAP.md`; `docs/WORK_REMAINING.md`; `docs/BATTERY_PROFILING_RESULTS.md` |
 | **Risk** | Pocket-mesh and LAN claims remain marketing without evidence. |
 | **Recommended action** | Execute matrix; do not tick LEVEL0 A2 until signed. |
@@ -118,7 +120,7 @@ Status vocabulary: `PASS` · `PARTIAL` · `FAIL` · `UNVERIFIED` · `NOT APPLICA
 |-------|--------|
 | **Requirement** | Internal review; P0 mitigations not regressed; dependencies; residuals signed or deferred; secret scan. |
 | **Status** | `PARTIAL` |
-| **Evidence** | Registers exist. SD-030 tests in `crates/mycena-node/tests/sd030_unsigned_drop.rs`. SD-081 fail-closed in `crates/mycena-app/src/node.rs` + Android `ChatViewModel.sendChat` uses `sendChatEncrypted`. SD-171: `android:allowBackup="false"` + `backup_rules.xml`. SD-041 mini-app tests exist (not re-run). [ACCEPTED_SECURITY_RESIDUALS.md](./ACCEPTED_SECURITY_RESIDUALS.md) **unsigned**. Advisory allowlist `review_by` **2026-09-30** (future as of audit date 2026-08-29 — not expired yet). `cargo vet` **absent**. Dependabot **absent**. SBOM/reproducible **scripts and release.yml exist**; SD-150 row still says they are missing. External review **not commissioned**. Secret-scan workflow exists; no log for this SHA. |
+| **Evidence** | Registers exist. SD-030 tests in `crates/mycena-node/tests/sd030_unsigned_drop.rs`. SD-081 fail-closed in `crates/mycena-app/src/node.rs` + Android `ChatViewModel.sendChat` uses `sendChatEncrypted`. SD-171: `android:allowBackup="false"` + `backup_rules.xml`. SD-041 mini-app tests exist (not re-run). [ACCEPTED_SECURITY_RESIDUALS.md](../ACCEPTED_SECURITY_RESIDUALS.md) **unsigned**. Advisory allowlist `review_by` **2026-09-30** (future as of audit date 2026-08-29 — not expired yet). `cargo vet` **absent**. Dependabot **absent**. SBOM/reproducible **scripts and release.yml exist**; SD-150 row still says they are missing. External review **not commissioned**. Secret-scan workflow exists; no log for this SHA. |
 | **Relevant files** | `docs/SECURITY_DEBT_REGISTER.md`; `deny.toml`; `docs/DEPENDENCY_ADVISORY_ALLOWLIST.tsv`; `ACCEPTED_SECURITY_RESIDUALS.md` |
 | **Risk** | Stale debt rows; unsigned residuals; supply-chain story inconsistent. |
 | **Recommended action** | Snapshot register; run `check-dependencies.sh` and record output; sign or explicitly defer residuals for GitHub-only beta; refresh SD-150. |
@@ -131,7 +133,7 @@ Status vocabulary: `PASS` · `PARTIAL` · `FAIL` · `UNVERIFIED` · `NOT APPLICA
 |-------|--------|
 | **Requirement** | Safe to set Public; no secrets; license; security contact; CI_PUBLIC_TRANSITION checklist. |
 | **Status** | `PARTIAL` |
-| **Evidence** | `LICENSE` (AGPL) present. `SECURITY.md` has `github.com/mycena-project/Mycena/security/advisories/new`. `.gitignore` covers `.env`, `*.jks`, `android/local.properties`, `secrets/`. `android/local.properties` exists **locally** (SDK path) and is **not** git-tracked (`git ls-files` empty). Play workflow references **GitHub secrets names only** (not values). [CI_PUBLIC_TRANSITION.md](./CI_PUBLIC_TRANSITION.md) checkboxes **unchecked**. No `.github/dependabot.yml` despite SD-150 “re-enable at public launch.” Git stash with unpublished WIP is **local-only** (not in the published tree) but maintainers must not `stash apply` secrets. Fly relay hostname appears in README as **public** bootstrap (`mycena-relay.fly.dev`) — expected, not a credential. |
+| **Evidence** | `LICENSE` (AGPL) present. `SECURITY.md` has `github.com/mycena-project/Mycena/security/advisories/new`. `.gitignore` covers `.env`, `*.jks`, `android/local.properties`, `secrets/`. `android/local.properties` exists **locally** (SDK path) and is **not** git-tracked (`git ls-files` empty). Play workflow references **GitHub secrets names only** (not values). [CI_PUBLIC_TRANSITION.md](../CI_PUBLIC_TRANSITION.md) checkboxes **unchecked**. No `.github/dependabot.yml` despite SD-150 “re-enable at public launch.” Git stash with unpublished WIP is **local-only** (not in the published tree) but maintainers must not `stash apply` secrets. Fly relay hostname appears in README as **public** bootstrap (`mycena-relay.fly.dev`) — expected, not a credential. |
 | **Relevant files** | `LICENSE`; `SECURITY.md`; `.gitignore`; `docs/CI_PUBLIC_TRANSITION.md` |
 | **Risk** | Private CI budget left on after going public; Dependabot never enabled. |
 | **Recommended action** | Fill CI_PUBLIC_TRANSITION on the day of; add or explicitly reject Dependabot; do not publish stash contents blindly. |
@@ -486,7 +488,7 @@ Share **is implemented on `main`**. The 2026-08-01 stash note is **stale as a �
 |-------|--------|
 | **Requirement** | Server/hotspot stop on leave; FGS for long share (doc gap). |
 | **Status** | `PARTIAL` |
-| **Evidence** | `onCleared` / `stopSharing` stop server + hotspot + Direct + restore Wi-Fi. UI: “Keep this screen open.” [OFFLINE_DISTRIBUTION.md](./OFFLINE_DISTRIBUTION.md) remaining gap: no FGS for share. Process death kills HTTP. |
+| **Evidence** | `onCleared` / `stopSharing` stop server + hotspot + Direct + restore Wi-Fi. UI: “Keep this screen open.” [OFFLINE_DISTRIBUTION.md](../OFFLINE_DISTRIBUTION.md) remaining gap: no FGS for share. Process death kills HTTP. |
 | **Relevant files** | `ShareAppViewModel.kt`; `ShareAppScreen.kt` |
 | **Risk** | Recipients mid-download fail if sharer backgrounds (OEM). |
 | **Recommended action** | Accept as limitation **or** bound share to FGS (code change). |

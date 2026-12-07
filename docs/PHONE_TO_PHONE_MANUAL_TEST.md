@@ -25,6 +25,6 @@ Install under test: GitHub/debug **universal** APK (not a Play split). Record mo
 | **P2P-MT-15** | Play split install (if available): tap Quick Share / phone-to-phone. | `split_apk` error. No incomplete base APK sent. | *unrun* | optional |
 | **P2P-MT-16** | Samsung (if device exists): Auto Blocker on, attempt install from landing. | Install blocked; user can open settings and retry. App does not crash or attempt bypass. | *unrun* | One UI version |
 
-G3 freeze pass requires MT-05, MT-06, MT-07 plus an honest MT-08 on two physical phones ([RELEASE_FREEZE_PLAN.md](./RELEASE_FREEZE_PLAN.md) G3).
+G3 freeze pass requires MT-05, MT-06, MT-07 plus an honest MT-08 on two physical phones ([RELEASE_FREEZE_PLAN.md](./archive/RELEASE_FREEZE_PLAN.md) G3).
 
 Samsung / OEM crash and idle checks are **OEM-MT-01–09** in [SAMSUNG_STABILITY_AUDIT.md](./SAMSUNG_STABILITY_AUDIT.md) (logcat `MycenaStability`). Those are not G3; they are G4 / RFB-OEM-03.

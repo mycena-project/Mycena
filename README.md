@@ -240,6 +240,12 @@ Licensed under [GNU Affero General Public License v3.0 or later](LICENSE) (AGPL-
 
 ## More documentation
 
+The current description of the project is the [roadmap](docs/ROADMAP.md) and
+[known limitations](docs/KNOWN_LIMITATIONS.md). The table below is the rest of
+the front door. The full index is [docs/README.md](docs/README.md). Records from
+the stabilisation freeze (August to November 2026) are in
+[docs/archive/](docs/archive/README.md).
+
 | Topic | Doc |
 |-------|-----|
 | User-facing security | [docs/security-for-users.md](docs/security-for-users.md) |

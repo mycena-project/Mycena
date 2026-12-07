@@ -254,6 +254,6 @@ IDs for a future Samsung (or any OEM) session. Record model, One UI / Android ve
 
 ## Freeze backlog
 
-Remaining Samsung **verification** (not more speculative code) is listed under RFB-OEM-01, RFB-OEM-02, and RFB-OEM-03 in `RELEASE_FREEZE_BACKLOG.md`.
+Remaining Samsung **verification** (not more speculative code) is listed under RFB-OEM-01, RFB-OEM-02, and RFB-OEM-03 in [RELEASE_FREEZE_BACKLOG.md](archive/RELEASE_FREEZE_BACKLOG.md).
 
 Record results in [HARDWARE_TEST_MATRIX.md](./HARDWARE_TEST_MATRIX.md) (Samsung identity + HV / OEM-MT rows). Procedure: [HARDWARE_TEST_RUNBOOK.md](./HARDWARE_TEST_RUNBOOK.md). Logs: [CRASH_REPORTING.md](./CRASH_REPORTING.md).

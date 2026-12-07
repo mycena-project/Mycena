@@ -1,6 +1,7 @@
 # Disaster mesh roadmap
 
-**Status:** Active  
+**Status:** Design record. The schedule is [ROADMAP.md](./ROADMAP.md). This document keeps the long-horizon disaster design. On questions of current status, [ROADMAP.md](./ROADMAP.md) and [KNOWN_LIMITATIONS.md](./KNOWN_LIMITATIONS.md) are the authority.
+
 **Goal:** When cellular, Wi‑Fi, and internet fail, people within physical reach can still find each other, exchange messages, and coordinate — without assuming a working relay or prior QR scan for every hop.
 
 This document is the **long-horizon plan** beyond Level 0 LAN + Android BLE (ADR 002). Phases are ordered by user value and engineering risk.

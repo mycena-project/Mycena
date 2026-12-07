@@ -1,5 +1,7 @@
 # Mycena — work remaining (audit 2026-07-05)
 
+**Archived record.** Kept so the evidence stays readable. Current plan: [ROADMAP.md](../ROADMAP.md). Current limits: [KNOWN_LIMITATIONS.md](../KNOWN_LIMITATIONS.md).
+
 Master tracker from a full-repo scan.
 **Legend:** ✅ done · ⏳ outstanding
 
@@ -92,7 +94,7 @@ After **E**, the 2026-07-05 Category 3 software list was empty. Remaining **rele
 
 ## Related docs
 
-- [AR-06_REMAINING_GAPS.md](./AR-06_REMAINING_GAPS.md)
+- [AR-06_REMAINING_GAPS.md](../AR-06_REMAINING_GAPS.md)
 - [IMPLEMENTATION_STATUS_2026-07-05.md](./IMPLEMENTATION_STATUS_2026-07-05.md)
-- [DISASTER_MESH_ROADMAP.md](./DISASTER_MESH_ROADMAP.md)
-- [third-party/libp2p-gossipsub/README-MYCENA.md](../third-party/libp2p-gossipsub/README-MYCENA.md)
+- [DISASTER_MESH_ROADMAP.md](../DISASTER_MESH_ROADMAP.md)
+- [third-party/libp2p-gossipsub/README-MYCENA.md](../../third-party/libp2p-gossipsub/README-MYCENA.md)

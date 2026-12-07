@@ -2,7 +2,7 @@
 
 **Date:** 2026-08-30
 **Type:** Release-engineering design. **Not** an implementation. **Not** a gate pass.
-**Does not replace:** [RELEASE_FREEZE_PLAN.md](./RELEASE_FREEZE_PLAN.md), [RELEASE_FREEZE_BACKLOG.md](./RELEASE_FREEZE_BACKLOG.md), [P0_IMPLEMENTATION_QUEUE.md](./P0_IMPLEMENTATION_QUEUE.md), [RELEASING.md](../RELEASING.md), [RELEASE_INTEGRITY.md](./RELEASE_INTEGRITY.md), [TECHNICAL_BETA_ARTIFACT.md](./TECHNICAL_BETA_ARTIFACT.md).
+**Does not replace:** [RELEASE_FREEZE_PLAN.md](./archive/RELEASE_FREEZE_PLAN.md), [RELEASE_FREEZE_BACKLOG.md](./archive/RELEASE_FREEZE_BACKLOG.md), [P0_IMPLEMENTATION_QUEUE.md](./archive/P0_IMPLEMENTATION_QUEUE.md), [RELEASING.md](../RELEASING.md), [RELEASE_INTEGRITY.md](./RELEASE_INTEGRITY.md), [TECHNICAL_BETA_ARTIFACT.md](./TECHNICAL_BETA_ARTIFACT.md).
 
 ## Official status (unchanged by this file)
 
@@ -32,14 +32,14 @@ Three Android artifacts exist as **product kinds**. Only one of them is the free
 Facts from the tree:
 
 - There is **no** GitHub-hosted Technical Beta `assembleRelease` APK.
-- There is **no** published `v*.*.*` tag on this freeze line ([RELEASE_CANDIDATE.md](./RELEASE_CANDIDATE.md), RFB-REL-02 **OPEN**).
+- There is **no** published `v*.*.*` tag on this freeze line ([RELEASE_CANDIDATE.md](./archive/RELEASE_CANDIDATE.md), RFB-REL-02 **OPEN**).
 - [`.github/workflows/release.yml`](../.github/workflows/release.yml) **does** create a GitHub Release on tag `v*.*.*`, via `softprops/action-gh-release@v3`. That path is unused until a tag is pushed. The Android file it would attach is a **renamed debug APK**.
 - [`.github/workflows/android-ci.yml`](../.github/workflows/android-ci.yml) and [`android-debug-apk.yml`](../.github/workflows/android-debug-apk.yml) upload **workflow artifacts only**. They do not create GitHub Releases.
 - [`android-release-play.yml`](../.github/workflows/android-release-play.yml) uploads an AAB to Play. It does not create a GitHub Release.
 - [`desktop-release.yml`](../.github/workflows/desktop-release.yml) uploads desktop bundles as artifacts. It does not create a GitHub Release.
 - Hardware testers are instructed to build locally ([HARDWARE_TEST_RUNBOOK.md](./HARDWARE_TEST_RUNBOOK.md) §2.1). `make android-install` installs the **debug** APK.
 
-P0 implementation-entry work is closed. Hardware validation does **not** wait on this design. Tagging is **out** of [P0_IMPLEMENTATION_QUEUE.md](./P0_IMPLEMENTATION_QUEUE.md).
+P0 implementation-entry work is closed. Hardware validation does **not** wait on this design. Tagging is **out** of [P0_IMPLEMENTATION_QUEUE.md](./archive/P0_IMPLEMENTATION_QUEUE.md).
 
 ---
 
@@ -310,9 +310,9 @@ Hardware matrix rows must record **which** of the two was used (git SHA + APK SH
 
 | Question | Answer |
 |----------|--------|
-| Required **before** starting hardware validation? | **No.** [P0_IMPLEMENTATION_QUEUE.md](./P0_IMPLEMENTATION_QUEUE.md) closed A–C without CI Technical Beta. Runbook uses the **local** APK. RFB-REL-02 (tag) is **not** a hardware-entry item. |
+| Required **before** starting hardware validation? | **No.** [P0_IMPLEMENTATION_QUEUE.md](./archive/P0_IMPLEMENTATION_QUEUE.md) closed A–C without CI Technical Beta. Runbook uses the **local** APK. RFB-REL-02 (tag) is **not** a hardware-entry item. |
 | Useful before G9? | **Yes, as implementation of the publisher**, so G9 can attach a Technical Beta APK instead of a debug APK. **Publishing** the Release is G9 itself and still needs install smoke (HV-01). |
-| Required for G10? | GitHub public technical beta is **in scope** for G10 ([RELEASE_FREEZE_PLAN.md](./RELEASE_FREEZE_PLAN.md) §2.3). That is **after** hardware + G9, not instead of them. |
+| Required for G10? | GitHub public technical beta is **in scope** for G10 ([RELEASE_FREEZE_PLAN.md](./archive/RELEASE_FREEZE_PLAN.md) §2.3). That is **after** hardware + G9, not instead of them. |
 | Does this design change G9/G10 verdicts? | **No.** G9 remains **FAIL**. G10 remains **NOT APPROVED**. |
 
 Freeze-allowed work later: CI/build scripts, docs honesty (RFB-DOC-03 follow-up), secrets **configuration** (not in git). Freeze-forbidden now: tagging, publishing, claiming hardware PASS, claiming official M-of-N.
@@ -365,7 +365,7 @@ Do not execute this list in the design-only task. Order is for **after** hardwar
 - Making Technical Beta **official** M-of-N.
 - Switching Play Store on.
 - Converting `android-ci.yml` from debug to release (Development APK stays debug).
-- Byte-identical zip reproducibility of the Technical Beta APK (not a freeze requirement; [RELEASE_FREEZE_BACKLOG.md](./RELEASE_FREEZE_BACKLOG.md) out-of-scope list).
+- Byte-identical zip reproducibility of the Technical Beta APK (not a freeze requirement; [RELEASE_FREEZE_BACKLOG.md](./archive/RELEASE_FREEZE_BACKLOG.md) out-of-scope list).
 - Using `make android-install-github` as the Technical Beta installer (it targets `mycena-debug-apk`).
 
 ---
@@ -376,4 +376,4 @@ Do not execute this list in the design-only task. Order is for **after** hardwar
 - [TECHNICAL_BETA_ARTIFACT_VERIFICATION.md](./TECHNICAL_BETA_ARTIFACT_VERIFICATION.md) — last local hashes (not G9)
 - [HARDWARE_TEST_RUNBOOK.md](./HARDWARE_TEST_RUNBOOK.md) — current tester path
 - [OFFLINE_DISTRIBUTION.md](./OFFLINE_DISTRIBUTION.md) — keep vs wipe / keys
-- [P0_IMPLEMENTATION_QUEUE.md](./P0_IMPLEMENTATION_QUEUE.md) — implementation phase ended; hardware only
+- [P0_IMPLEMENTATION_QUEUE.md](./archive/P0_IMPLEMENTATION_QUEUE.md) — implementation phase ended; hardware only
