@@ -32,8 +32,35 @@ android {
     }
 
     val injectedStoreFile = findProperty("android.injected.signing.store.file")?.toString()
-    if (injectedStoreFile != null) {
-        signingConfigs {
+    signingConfigs {
+        // CI writes this gitignored file from GitHub secrets so every published
+        // preview shares one test certificate. Absent locally, debug builds keep
+        // the machine debug key.
+        val previewKeystore = rootProject.file("preview-debug.keystore")
+        val previewProps = rootProject.file("preview-debug.signing.properties")
+        if (previewKeystore.isFile) {
+            if (!previewProps.isFile) {
+                throw GradleException(
+                    "android/preview-debug.keystore exists without android/preview-debug.signing.properties",
+                )
+            }
+            val previewSigning =
+                Properties().apply {
+                    previewProps.inputStream().use { load(it) }
+                }
+            val previewPassword =
+                previewSigning.getProperty("password")?.takeIf { it.isNotEmpty() }
+                    ?: throw GradleException(
+                        "android/preview-debug.signing.properties is missing password",
+                    )
+            getByName("debug") {
+                storeFile = previewKeystore
+                storePassword = previewPassword
+                keyAlias = "mycena-preview"
+                keyPassword = previewPassword
+            }
+        }
+        if (injectedStoreFile != null) {
             create("release") {
                 storeFile = file(injectedStoreFile)
                 storePassword = findProperty("android.injected.signing.store.password")?.toString()

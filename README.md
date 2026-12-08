@@ -112,6 +112,8 @@ The page always links to the newest preview and explains each step:
 4. Open Mycena and allow Bluetooth and nearby-devices access.
 
 Needs Android 8 or newer. It is a technical preview and not on Google Play yet. No cable, no developer tools needed.
+If Android says the package conflicts with an already installed version, uninstall the old preview first.
+Previews before 0.1.79 were signed with a different test key each time. From 0.1.79 on, an update keeps the data on the phone.
 
 <br clear="right">
 

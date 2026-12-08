@@ -45,6 +45,9 @@ jobs:
           echo "NDK_HOME=${ANDROID_SDK_ROOT}/ndk/26.1.10909125" >> "$GITHUB_ENV"
 
       - name: Build Android (Rust + UniFFI + Gradle)
+        env:
+          MYCENA_PREVIEW_DEBUG_KEYSTORE_B64: ${{ secrets.MYCENA_PREVIEW_DEBUG_KEYSTORE_B64 }}
+          MYCENA_PREVIEW_DEBUG_KEY_PASSWORD: ${{ secrets.MYCENA_PREVIEW_DEBUG_KEY_PASSWORD }}
         run: bash android/build.sh
 
       - name: Show version built

@@ -128,6 +128,7 @@ Treat as **preview only**:
 
 ## Operational limitations
 
+- **Preview APKs before 0.1.79 do not share a signing key.** 0.1.77 and 0.1.78 were signed by different CI runners (SHA-256 `d17418a8…` and `62f1a18d…`). Installing 0.1.79 over either one requires uninstalling the old app first, which deletes the data on the phone. From 0.1.79, published previews share one test key (SHA-256 `0134e422…`), so a later preview installs over it and keeps that data.
 - **No 24/7 abuse team** — see [INCIDENT_RESPONSE_RUNBOOK.md](./INCIDENT_RESPONSE_RUNBOOK.md).
 - **Cannot delete** messages on other users’ phones.
 - **Cannot recover** forgotten keys / wiped data.

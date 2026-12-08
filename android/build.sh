@@ -53,6 +53,8 @@ if [[ "${MYCENA_SKIP_GRADLE:-0}" == "1" ]]; then
   exit 0
 fi
 
+"$ROOT/scripts/install-preview-keystore.sh"
+
 cd android
 # Default: Development APK (debug-signed). Technical Beta: scripts/build-technical-beta-apk.sh
 ./gradlew assembleDebug

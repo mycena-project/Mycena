@@ -55,6 +55,8 @@ Needs NDK + `cargo-ndk`. This also regenerates UniFFI and builds native `.so` fi
 
 Output: `android/app/build/outputs/apk/debug/app-debug.apk` (debug-signed **Development** APK).
 
+Published previews are signed with one stable test key. CI writes the gitignored `android/preview-debug.keystore` from the repository secrets `MYCENA_PREVIEW_DEBUG_KEYSTORE_B64` and `MYCENA_PREVIEW_DEBUG_KEY_PASSWORD`. A local build without that file uses the machine debug key and will not install over a published preview. The key is not a Play or Technical Beta release key.
+
 **Technical Beta APK** (release-signed, not Play): `./scripts/build-technical-beta-apk.sh` — [docs/TECHNICAL_BETA_ARTIFACT.md](../docs/TECHNICAL_BETA_ARTIFACT.md).
 
 ### 4. Run deterministic Android tests (JVM)
