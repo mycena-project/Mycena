@@ -55,6 +55,34 @@ pub fn peer_id_from_parsed_multiaddr(addr: &libp2p::Multiaddr) -> Option<libp2p:
     })
 }
 
+/// Peer a dial address is trying to reach.
+///
+/// A relay circuit is `/p2p/<relay>/p2p-circuit/p2p/<remote>`. The first `/p2p/`
+/// is the relay. Callers that decide whether to dial must use the remote id,
+/// otherwise every circuit dial looks like a dial to the relay and is skipped.
+pub fn dial_target_peer_id(addr: &libp2p::Multiaddr) -> Option<libp2p::PeerId> {
+    use libp2p::multiaddr::Protocol;
+    let mut seen_circuit = false;
+    let mut first = None;
+    let mut destination = None;
+    for proto in addr.iter() {
+        match proto {
+            Protocol::P2pCircuit => seen_circuit = true,
+            Protocol::P2p(peer_id) => {
+                if first.is_none() {
+                    first = Some(peer_id);
+                }
+                if seen_circuit {
+                    destination = Some(peer_id);
+                    seen_circuit = false;
+                }
+            }
+            _ => {}
+        }
+    }
+    destination.or(first)
+}
+
 /// libp2p circuit address to reach `remote_peer_id` via the public relay (NAT traversal).
 pub fn relay_circuit_multiaddr(remote_peer_id: &str) -> Option<String> {
     relay_circuit_multiaddr_with_relay(remote_peer_id, None)
@@ -338,6 +366,17 @@ mod tests {
         assert!(addrs.len() >= 28, "7 relays × (ip4+dns4) × (tcp+quic)");
         assert!(addrs.iter().any(|a| a.contains("mycena-relay.fly.dev")));
         assert!(addrs.iter().any(|a| a.contains("168.220.93.128")));
+    }
+
+    #[test]
+    fn dial_target_of_circuit_is_the_remote_peer_not_the_relay() {
+        let remote = libp2p::identity::Keypair::generate_ed25519()
+            .public()
+            .to_peer_id();
+        let addr = relay_circuit_multiaddr(&remote.to_string()).expect("circuit addr");
+        let parsed: libp2p::Multiaddr = addr.parse().expect("multiaddr");
+        assert_eq!(dial_target_peer_id(&parsed), Some(remote));
+        assert_ne!(peer_id_from_parsed_multiaddr(&parsed), Some(remote));
     }
 
     #[test]

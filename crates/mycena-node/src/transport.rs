@@ -12,7 +12,7 @@ use libp2p::{
     tcp, yamux, Multiaddr, PeerId, SwarmBuilder,
 };
 use mycena_core::ble_multiaddr::is_ble_multiaddr;
-use mycena_core::bootstrap::peer_id_from_parsed_multiaddr;
+use mycena_core::bootstrap::{dial_target_peer_id, peer_id_from_parsed_multiaddr};
 use mycena_core::data::now_ms;
 use mycena_core::mesh_profile::MeshProfile;
 use mycena_core::rate_limit::FixedWindowRateLimiter;
@@ -607,7 +607,9 @@ impl Libp2pTransport {
             if !Self::is_circuit_dial(&addr) {
                 continue;
             }
-            let Some(peer_id) = peer_id_from_parsed_multiaddr(&addr) else {
+            // The first /p2p/ on a circuit address is the relay. The peer to dial
+            // is the id after /p2p-circuit/.
+            let Some(peer_id) = dial_target_peer_id(&addr) else {
                 continue;
             };
             if peer_id == self.local_peer_id || self.is_known_relay_peer(&peer_id.to_string()) {
