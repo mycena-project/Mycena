@@ -250,6 +250,9 @@ impl Libp2pTransport {
                     mesh_profile_for_behaviour,
                 ))
             })?
+            // Default idle timeout is 10s. The relay uses the same default and
+            // only keeps a reservation while the TCP connection stays up.
+            .with_swarm_config(|cfg| cfg.with_idle_connection_timeout(Duration::from_secs(120)))
             .build();
 
         swarm.listen_on(listen_addr)?;
@@ -1529,5 +1532,60 @@ fn wire_message_bytes(message: &WireMessage) -> usize {
     match message {
         WireMessage::Data(msg) => msg.envelope.payload.len().saturating_add(msg.body.len()),
         other => bincode::serialize(other).map(|v| v.len()).unwrap_or(256),
+    }
+}
+
+#[cfg(test)]
+mod relay_idle_tests {
+    #![allow(clippy::unwrap_used, clippy::expect_used)]
+
+    use super::*;
+    use mycena_core::transport::MeshTransport;
+    use std::sync::atomic::AtomicBool;
+
+    /// The public relay used to drop this client's connection after its 10s idle
+    /// timeout, taking the circuit reservation with it. Needs network.
+    #[ignore = "dials the public mycena relay"]
+    #[tokio::test]
+    async fn public_relay_connection_outlives_idle_timeout() {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let db = dir.path().to_str().expect("utf8 path");
+        let mut transport = Libp2pTransport::new(
+            "/ip4/0.0.0.0/tcp/0".parse().expect("listen"),
+            db,
+            Some(format!("{db}/identity")),
+            mycena_core::bootstrap::load_bootstrap_peers(db),
+            None,
+            None,
+            8,
+            false,
+            Arc::new(AtomicBool::new(true)),
+        )
+        .expect("transport");
+        let relay = mycena_core::standard_bootstrap::RELAY_PEER_ID;
+        let deadline = Instant::now() + Duration::from_secs(22);
+        let mut connected_at: Option<Instant> = None;
+        while Instant::now() < deadline {
+            tokio::select! {
+                _ = tokio::time::sleep(Duration::from_secs(1)) => {}
+                ev = transport.next_event() => {
+                    let _ = ev;
+                }
+            }
+            if transport.is_peer_connected(relay) && connected_at.is_none() {
+                connected_at = Some(Instant::now());
+            }
+        }
+        let connected_at = connected_at.expect("connected to the public relay");
+        assert!(
+            connected_at.elapsed() >= Duration::from_secs(12),
+            "observed the relay for only {}s",
+            connected_at.elapsed().as_secs()
+        );
+        assert!(
+            transport.is_peer_connected(relay),
+            "relay connection dropped after {}s",
+            connected_at.elapsed().as_secs()
+        );
     }
 }

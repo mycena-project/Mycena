@@ -10,7 +10,7 @@
 use libp2p::kad::store::MemoryStore;
 use libp2p::{
     gossipsub::{self, MessageAuthenticity},
-    identify, kad, mdns, relay,
+    identify, kad, mdns, ping, relay,
     request_response::{self, ProtocolSupport},
     swarm::NetworkBehaviour,
     StreamProtocol,
@@ -37,6 +37,9 @@ pub struct DirectMessageResponse {
 pub struct MeshBehaviour {
     pub relay: relay::client::Behaviour,
     pub dcutr: libp2p::dcutr::Behaviour,
+    /// Holds a stream open to the public relay. That relay closes a connection
+    /// after 10s with no stream, which drops the circuit reservation.
+    pub ping: ping::Behaviour,
     pub identify: identify::Behaviour,
     pub mdns: mdns::tokio::Behaviour,
     pub gossip: gossipsub::Behaviour,
@@ -98,6 +101,7 @@ impl MeshBehaviour {
         Self {
             relay,
             dcutr: libp2p::dcutr::Behaviour::new(local_peer_id),
+            ping: ping::Behaviour::new(ping::Config::new()),
             identify,
             mdns,
             gossip,
