@@ -48,7 +48,7 @@
     <string name="chat_not_encrypted">Schlüsselaustausch ausstehend…</string>
     <string name="chat_offline">Offline</string>
     <string name="chat_online">Online</string>
-    <string name="chat_peer_not_connected">Noch nicht verbunden — warte kurz nach dem QR-Scan und versuche es erneut.</string>
+    <string name="chat_peer_not_connected">Verbindung wird über das Relay neu aufgebaut — Nachricht nicht gesendet. In ein paar Sekunden noch einmal versuchen.</string>
     <string name="chat_peer_subtitle_offline">%1$s</string>
     <string name="chat_peer_subtitle_online">%1$s · online</string>
     <string name="chat_pending_requests">Kontaktanfragen</string>

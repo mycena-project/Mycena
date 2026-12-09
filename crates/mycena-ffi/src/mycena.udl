@@ -116,6 +116,7 @@ namespace mycena {
   EnergyProfileData energy_profile();
   void set_rendezvous_enabled(boolean enabled);
   void set_internet_enabled(boolean enabled);
+  void note_network_changed();
   boolean is_internet_enabled();
   void set_crowd_mode(boolean enabled);
   boolean is_crowd_mode_enabled();

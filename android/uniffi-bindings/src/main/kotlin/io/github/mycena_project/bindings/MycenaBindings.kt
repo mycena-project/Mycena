@@ -119,6 +119,7 @@ object mycena {
     fun setDisplayName(name: String) = uniffi.mycena.setDisplayName(name)
     fun setRendezvousEnabled(enabled: Boolean) = uniffi.mycena.setRendezvousEnabled(enabled)
     fun setInternetEnabled(enabled: Boolean) = uniffi.mycena.setInternetEnabled(enabled)
+    fun noteNetworkChanged() = uniffi.mycena.noteNetworkChanged()
     fun isInternetEnabled(): Boolean = uniffi.mycena.isInternetEnabled()
     fun setCrowdMode(enabled: Boolean) = uniffi.mycena.setCrowdMode(enabled)
     fun isCrowdModeEnabled(): Boolean = uniffi.mycena.isCrowdModeEnabled()

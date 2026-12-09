@@ -186,6 +186,8 @@ pub struct Libp2pTransport {
     connectivity_mode: ConnectivityMode,
     /// Throttle redials to stale LAN addrs (e.g. phone in flight mode).
     last_lan_dial: HashMap<String, Instant>,
+    /// Collapse a burst of default-network callbacks into one reconnect.
+    last_network_change: Option<Instant>,
 }
 
 /// Delay circuit dials until the relay client has finished reservation setup.
@@ -308,6 +310,7 @@ impl Libp2pTransport {
             webrtc: BearerWebRtcRouter::new(),
             connectivity_mode: initial_connectivity,
             last_lan_dial: HashMap::new(),
+            last_network_change: None,
         };
         if transport.internet_dials_enabled() {
             transport.dial_all_bootstraps();
@@ -398,6 +401,9 @@ impl Libp2pTransport {
             return;
         }
         if self.relay_pool.len() <= 1 {
+            // The live pool is a single relay. Rotating would dial nothing, so
+            // the reservation would stay down after Wi-Fi hands off to mobile data.
+            self.redial_active_relay();
             return;
         }
         let prev = self.active_relay_index;
@@ -808,6 +814,71 @@ impl Libp2pTransport {
             }
         }
     }
+
+    fn redial_active_relay(&mut self) {
+        if !self.internet_dials_enabled() {
+            return;
+        }
+        let Some(entry) = self.relay_pool.entry(self.active_relay_index) else {
+            return;
+        };
+        let Ok(peer_id) = PeerId::from_str(&entry.peer_id) else {
+            return;
+        };
+        if self.swarm.is_connected(&peer_id) {
+            return;
+        }
+        let Ok(addr) = entry.tcp_multiaddr.parse::<Multiaddr>() else {
+            return;
+        };
+        match self.swarm.dial(addr) {
+            Ok(()) => tracing::info!("redialing relay {}", entry.tcp_multiaddr),
+            Err(error) => tracing::warn!("relay redial {}: {error}", entry.tcp_multiaddr),
+        }
+    }
+
+    /// Remember a relay circuit for `peer_id` and dial it when the reservation is up.
+    fn dial_contact_via_relay(&mut self, peer_id: PeerId) {
+        let Some(spec) = mycena_core::bootstrap::relay_circuit_multiaddr(&peer_id.to_string())
+        else {
+            return;
+        };
+        let Ok(addr) = spec.parse::<Multiaddr>() else {
+            return;
+        };
+        if !self.bootstrap_peers.contains(&addr) {
+            self.bootstrap_peers.push(addr.clone());
+            tracing::info!("queued relay circuit for {peer_id}");
+        }
+        if !self.relay_ready() || self.swarm.is_connected(&peer_id) {
+            return;
+        }
+        self.last_circuit_dial_attempt = Some(Instant::now());
+        match self.swarm.dial(addr.clone()) {
+            Ok(()) => tracing::info!("dialing relay circuit after direct link closed: {addr}"),
+            Err(error) => tracing::warn!("circuit redial {addr}: {error}"),
+        }
+    }
+
+    /// `listen_on` can return before the reservation is accepted. Retry instead of
+    /// staying dark until the relay TCP connection itself drops.
+    fn ensure_relay_reservation(&mut self) {
+        if !self.internet_dials_enabled() || !self.relay_connected() {
+            return;
+        }
+        if self.relay_reservation_confirmed {
+            return;
+        }
+        if self.relay_inbound_enabled
+            && self
+                .relay_inbound_since
+                .is_some_and(|t| t.elapsed() < Duration::from_secs(8))
+        {
+            return;
+        }
+        self.relay_inbound_enabled = false;
+        self.enable_relay_inbound_listen();
+    }
 }
 
 #[async_trait::async_trait]
@@ -940,10 +1011,41 @@ impl MeshTransport for Libp2pTransport {
         self.try_deferred_circuit_dials();
     }
 
+    fn reconnect_after_network_change(&mut self) {
+        if self
+            .last_network_change
+            .is_some_and(|t| t.elapsed() < Duration::from_secs(2))
+        {
+            return;
+        }
+        self.last_network_change = Some(Instant::now());
+        self.relay_inbound_enabled = false;
+        self.relay_inbound_since = None;
+        self.relay_reservation_confirmed = false;
+        self.last_circuit_dial_attempt = None;
+        let peers: Vec<PeerId> = self.swarm.connected_peers().copied().collect();
+        tracing::info!(
+            "network changed — closing {} connection(s) and redialing on the new interface",
+            peers.len()
+        );
+        if peers.is_empty() {
+            self.redial_active_relay();
+            return;
+        }
+        for peer in peers {
+            let _ = self.swarm.disconnect_peer_id(peer);
+        }
+    }
+
     fn try_deferred_circuit_dials(&mut self) {
         if !self.internet_dials_enabled() {
             return;
         }
+        if !self.relay_connected() {
+            self.redial_active_relay();
+            return;
+        }
+        self.ensure_relay_reservation();
         if !self.relay_ready() {
             return;
         }
@@ -1344,6 +1446,7 @@ impl Libp2pTransport {
                     .behaviour_mut()
                     .gossip
                     .remove_explicit_peer(&peer_id);
+                self.dial_contact_via_relay(peer_id);
                 return Ok(Some(TransportEvent::PeerDown {
                     peer_id: peer_id.to_string(),
                 }));

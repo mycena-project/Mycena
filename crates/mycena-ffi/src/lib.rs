@@ -2066,6 +2066,17 @@ pub fn is_internet_enabled() -> bool {
     with_state(|s| s.internet_enabled.load(Ordering::Relaxed))
 }
 
+pub fn note_network_changed() {
+    let state = state_arc();
+    runtime().block_on(async {
+        let st = state.read().await;
+        let _ = st
+            .handle
+            .send(NodeCommand::ReconnectAfterNetworkChange)
+            .await;
+    });
+}
+
 pub fn set_crowd_mode(enabled: bool) {
     let state = state_arc();
     runtime().block_on(async {

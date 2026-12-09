@@ -48,7 +48,7 @@
     <string name="chat_not_encrypted">تبادل کلید در انتظار…</string>
     <string name="chat_offline">آفلاین</string>
     <string name="chat_online">آنلاین</string>
-    <string name="chat_peer_not_connected">Not connected yet — wait a moment after scanning QR, then try again.</string>
+    <string name="chat_peer_not_connected">Reconnecting over the relay — message not sent. Try again in a few seconds.</string>
     <string name="chat_peer_subtitle_offline">%1$s</string>
     <string name="chat_peer_subtitle_online">%1$s · آنلاین</string>
     <string name="chat_pending_requests">درخواست‌های مخاطب</string>

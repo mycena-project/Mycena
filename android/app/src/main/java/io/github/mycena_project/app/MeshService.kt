@@ -22,6 +22,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import io.github.mycena_project.app.stability.StabilityDiagnostics
 import io.github.mycena_project.app.discovery.MeshDiscoveryState
+import io.github.mycena_project.app.bootstrap.DefaultNetworkReconnect
 import io.github.mycena_project.app.bootstrap.BleBootstrapAdvertiser
 import io.github.mycena_project.app.bootstrap.BleBootstrapScanner
 import io.github.mycena_project.app.bootstrap.BleBootstrapPermissions
@@ -76,6 +77,7 @@ class MeshService : Service() {
     private val notifiedAddresses = mutableSetOf<String>()
     private var nodeInitialized = false
     private var wifiMulticastLock: WifiMulticastLock? = null
+    private var networkReconnect: DefaultNetworkReconnect? = null
     private var crisisRefreshJob: kotlinx.coroutines.Job? = null
 
     private fun startCrisisAutoRefreshLoop() {
@@ -232,6 +234,12 @@ class MeshService : Service() {
         nodeInitialized = true
         nodeReady = true
         nodeFailed = false
+        networkReconnect =
+            DefaultNetworkReconnect(this) {
+                serviceScope.launch(Dispatchers.IO) {
+                    runCatching { mycena.noteNetworkChanged() }
+                }
+            }.also { it.start() }
         MeshUiState.start(this)
         startWebRtcHost()
         updateBleBootstrap()
@@ -583,6 +591,8 @@ class MeshService : Service() {
         stopWebRtcHost()
         wifiMulticastLock?.release()
         wifiMulticastLock = null
+        networkReconnect?.stop()
+        networkReconnect = null
         serviceScope.cancel()
         mycena.stopNode()
         nodeInitialized = false
