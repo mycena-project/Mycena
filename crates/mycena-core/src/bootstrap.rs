@@ -385,10 +385,12 @@ mod tests {
             relay_circuit_multiaddr("12D3KooWExamplePeerIdForTestOnly").expect("circuit addr");
         assert!(addr.contains("/p2p-circuit/p2p/12D3KooWExamplePeerIdForTestOnly"));
         assert!(
-            crate::standard_bootstrap::standard_bootstrap_peer_ids()
-                .iter()
-                .any(|id| addr.contains(id.as_str())),
-            "circuit must route via a standard bootstrap relay: {addr}"
+            addr.contains(crate::standard_bootstrap::RELAY_PEER_ID),
+            "circuit must use the live relay, not a reserved slot: {addr}"
+        );
+        assert!(
+            !addr.contains("/ip4/243."),
+            "reserved slot leaked into circuit: {addr}"
         );
     }
 
