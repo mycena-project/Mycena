@@ -16,6 +16,11 @@ permissions:
   contents: write
   actions: read
 
+# Two dispatches for the same version run one after the other, not side by side.
+concurrency:
+  group: preview-release-${{ inputs.version }}
+  cancel-in-progress: false
+
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -37,6 +42,12 @@ jobs:
           set -euo pipefail
           TAG="preview-${VERSION}"
           NOTES="docs/releases/preview-${VERSION}.md"
+          # A second dispatch for a published version is a no-op, not a failure;
+          # the existing release is never overwritten.
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "::notice::Release $TAG already exists; nothing to publish."
+            exit 0
+          fi
           test -f "$NOTES"
           mkdir -p out
           cp apk/app-debug.apk "out/mycena-${VERSION}-preview-android-debug.apk"
