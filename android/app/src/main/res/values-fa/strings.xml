@@ -337,7 +337,7 @@
     <string name="settings_privacy_title">Network privacy</string>
     <string name="settings_relay_key_explanation">When your device relays messages for others, it uses a temporary identity that changes every 24 hours. Your personal identity is separate and never revealed during relaying.</string>
     <string name="settings_relay_key_rotation">Relay identity rotates in %1$d hours</string>
-    <string name="settings_rendezvous_sub">یافتن دیگران روی relay و دیده شدن (اختیاری)</string>
+    <string name="settings_rendezvous_sub">یافتن دیگران روی relay و دیده شدن (اختیاری). تا زمانی که روشن است، شناسهٔ دستگاه شما به‌طور عمومی در فهرست relay است و هر کسی می‌تواند ببیند چه زمانی آنلاین هستید.</string>
     <string name="settings_rendezvous_title">کشف از طریق relay</string>
     <string name="settings_save">تنظیمات را ذخیره کنید</string>
     <string name="settings_saved">✓ ذخیره شد</string>

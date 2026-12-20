@@ -337,7 +337,7 @@
     <string name="settings_privacy_title">Network privacy</string>
     <string name="settings_relay_key_explanation">When your device relays messages for others, it uses a temporary identity that changes every 24 hours. Your personal identity is separate and never revealed during relaying.</string>
     <string name="settings_relay_key_rotation">Relay identity rotates in %1$d hours</string>
-    <string name="settings_rendezvous_sub">发现其他中继用户并可见（可选）</string>
+    <string name="settings_rendezvous_sub">发现其他中继用户并可见（可选）。开启期间，你的设备 ID 会公开列在中继上，任何人都能看到你何时在线。</string>
     <string name="settings_rendezvous_title">中继发现</string>
     <string name="settings_save">保存设置</string>
     <string name="settings_saved">✓ 已保存</string>

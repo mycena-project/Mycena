@@ -338,7 +338,7 @@
     <string name="settings_privacy_title">خصوصية الشبكة</string>
     <string name="settings_relay_key_explanation">عندما يرحّل جهازك رسائل الآخرين يستخدم هوية مؤقتة تتغير كل 24 ساعة. هويتك الشخصية منفصلة ولا تُكشف أثناء الترحيل.</string>
     <string name="settings_relay_key_rotation">تتجدد هوية المرحّل خلال %1$d ساعة</string>
-    <string name="settings_rendezvous_sub">العثور على مستخدمي Relay والظهور لهم (اختياري)</string>
+    <string name="settings_rendezvous_sub">العثور على مستخدمي Relay والظهور لهم (اختياري). أثناء التفعيل، يُدرج معرّف جهازك علنًا لدى الـ Relay ويمكن لأي شخص رؤية متى تكون متصلًا.</string>
     <string name="settings_rendezvous_title">اكتشاف عبر Relay</string>
     <string name="settings_save">حفظ الإعدادات</string>
     <string name="settings_saved">✓ المحفوظة</string>

@@ -337,7 +337,7 @@
     <string name="settings_privacy_title">Netzwerk-Datenschutz</string>
     <string name="settings_relay_key_explanation">Wenn dein Gerät Nachrichten für andere weiterleitet, nutzt es eine temporäre Identität, die alle 24 Stunden wechselt. Deine persönliche Identität bleibt getrennt und wird beim Relaying nie preisgegeben.</string>
     <string name="settings_relay_key_rotation">Relay-Identität wechselt in %1$d Stunden</string>
-    <string name="settings_rendezvous_sub">Andere Relay-Nutzer finden und gefunden werden (Opt-in)</string>
+    <string name="settings_rendezvous_sub">Andere Relay-Nutzer finden und gefunden werden (Opt-in). Solange an, steht deine Geräte-ID öffentlich in der Liste des Relays, und jeder kann sehen, wann du online bist.</string>
     <string name="settings_rendezvous_title">Relay-Entdeckung</string>
     <string name="settings_save">Einstellungen speichern</string>
     <string name="settings_saved">✓ Gespeichert</string>
