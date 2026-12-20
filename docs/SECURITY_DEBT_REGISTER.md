@@ -1,6 +1,6 @@
 # Mycena — Security Debt Register
 
-**Status:** Pre-public beta · living document
+**Status:** Public beta (repository public since 2026-12) · living document · no external security review yet ([EXTERNAL_SECURITY_REVIEW.md](./EXTERNAL_SECURITY_REVIEW.md))
 **Last updated:** 2026-08-29
 **Audience:** Engineering, security review, release management
 **Tone:** Assume hostile networks, malicious users, compromised devices, and eventual nation-state interest.

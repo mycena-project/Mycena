@@ -6,9 +6,9 @@ When the Mycena repository moves from **private (budget CI)** to **public (pilot
 
 | Variable | Private pilot | Public pilot |
 |----------|---------------|--------------|
-| `MYCENA_CI_TIER` | `budget` (default if unset) | `full` |
+| `MYCENA_CI_TIER` | `budget` (must be set explicitly) | `full` (default if unset) |
 
-> **Now (private):** Create `MYCENA_CI_TIER` = `budget` in repository variables so behaviour is explicit. If the variable is omitted, workflows default to `budget` via `${{ vars.MYCENA_CI_TIER || 'budget' }}`.
+> **Now (public since 2026-12):** If the variable is omitted, workflows default to `full` via `${{ vars.MYCENA_CI_TIER || 'full' }}`. Set `MYCENA_CI_TIER` = `budget` only to fall back to the reduced pilot tier.
 
 ---
 
@@ -22,7 +22,7 @@ When the Mycena repository moves from **private (budget CI)** to **public (pilot
 
 ### 2. Enable full CI tier
 
-- [ ] Set **`MYCENA_CI_TIER`** to **`full`** (repository variable).
+- [x] **`MYCENA_CI_TIER`** defaults to **`full`** in the workflows (no repository variable needed).
 - [ ] Push an empty commit or re-run workflows on `main` to verify:
   - [ ] `rust-full-linux` job runs (desktop UI + integration tests via nextest).
   - [ ] `rust-cross` matrix runs on **Windows** and **macOS**.

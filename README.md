@@ -28,13 +28,13 @@ disappear, the same app quietly switches to the phones nearby and carries on.
 
 | | Status |
 |---|---|
-| End-to-end encrypted chat and groups | Working (beta) |
+| End-to-end encrypted chat and groups | Working (beta); groups share one key with no rotation when a member leaves |
 | Automatic connection on the same Wi-Fi (mDNS) | Working; phone ↔ computer connection still unreliable |
-| Direct Bluetooth Low Energy links between Android phones | Working, validated on Pixel 6 |
+| Direct Bluetooth Low Energy links between Android phones | Implemented; not yet hardware-verified ([test matrix](docs/HARDWARE_TEST_MATRIX.md) HV-06 / BLE-air open) |
 | Direct Wi-Fi links (Wi-Fi Aware / Wi-Fi Direct) | Experimental prototype |
-| Store-and-forward core for delayed delivery | Core in place |
+| Store-and-forward core for delayed delivery | Direct and one-hop delivery; three hops to an unknown peer does not deliver yet ([details](docs/KNOWN_LIMITATIONS.md#simulation-three-hop-delivery-to-an-unknown-peer-2026-11)) |
 | Crisis mode: help requests and resource pins get priority | Core in place |
-| Optional internet relay for finding peers across networks | Working |
+| Optional internet relay for finding peers across networks | Working; one relay today, so a single point of failure ([details](docs/RELAY_OPERATOR_GUIDE.md)) |
 | Sandboxed mini-apps (MeshAid, local market, proximity) | Preview |
 | Android app · desktop app (macOS, Windows, Linux) · iOS | Beta · experimental · groundwork |
 
@@ -149,7 +149,8 @@ The app is not yet notarized by Apple. Without the second step, macOS refuses to
 </p>
 
 Devices on the same Wi-Fi find each other automatically. A direct connection between a phone and a computer is
-not reliable yet ([known limitations](docs/KNOWN_LIMITATIONS.md)); the desktop app has no Bluetooth mesh yet.
+not reliable yet ([known limitations](docs/KNOWN_LIMITATIONS.md)). Bluetooth mesh on the desktop is built in for macOS and Linux
+(not on Windows) but has not been tested on hardware yet ([ADR 003](docs/adr/003-desktop-ble-and-disaster-mesh.md)).
 
 <details>
 <summary>Build and run the desktop app from source (developers)</summary>
@@ -216,12 +217,13 @@ Start two terminals on the same LAN, exchange peer IDs, then `/chat <peer_id> he
 ┌──────────────────────────────────────────────────┐
 │ Crypto: X25519 + ChaCha20-Poly1305 (E2E chat)    │
 │ Ed25519 message auth · groups use a shared key   │
-│ Keys at rest: Android Keystore / OS keyring      │
+│ Keys at rest: encrypted, key in Keystore/keyring │
+│ (not hardware-bound; see SECURE_HARDWARE_STATUS) │
 └──────────────────────────────────────────────────┘
 ```
 
-- **Mesh layer** — libp2p with scoped gossip, bloom anti-entropy, reputation, and bounded relay fanout. Bluetooth is opt-in and so far validated on one device type ([KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md)). See [docs/network-hardening.md](docs/network-hardening.md) and [docs/DISCOVERY.md](docs/DISCOVERY.md).
-- **Crypto** — direct messages encrypted when keys are known; signatures on envelopes. Partial forward secrecy via v1 Double Ratchet for 1:1 after prekey exchange; v0/groups remain static-key. See [docs/SECURITY.md](docs/SECURITY.md).
+- **Mesh layer** — libp2p with scoped gossip, bloom anti-entropy, reputation, and bounded relay fanout. Bluetooth is opt-in and not yet hardware-verified ([KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md)). See [docs/network-hardening.md](docs/network-hardening.md) and [docs/DISCOVERY.md](docs/DISCOVERY.md).
+- **Crypto** — direct messages encrypted when keys are known; signatures on envelopes. Partial forward secrecy via v1 Double Ratchet for 1:1 after prekey exchange; v0/groups remain static-key. Keys are encrypted at rest with a key held in Android Keystore / the OS keyring, but identity keys are not hardware-bound ([SECURE_HARDWARE_STATUS.md](docs/SECURE_HARDWARE_STATUS.md)). See [docs/SECURITY.md](docs/SECURITY.md).
 - **Store-and-forward** — messages persist locally (sled) with TTL and priority; nodes relay for peers when paths exist.
 
 Deeper design: [docs/architecture.md](docs/architecture.md) · [docs/CONNECT.md](docs/CONNECT.md)

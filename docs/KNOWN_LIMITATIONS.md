@@ -111,7 +111,7 @@ Treat as **preview only**:
 
 - **Good fit (with caveats):** LAN mesh, bulletin, offline-first *after* peers joined.
 - **Android BLE pocket mesh (F1–F3):** implemented nearby-device path ([ADR 002](./adr/002-ble-mesh-transport.md)). **Not hardware-verified** — matrix row HV-06 / BLE-air is empty. Do not treat airplane-mode BLE as proven “works today” behavior. Future validation: [HARDWARE_TEST_MATRIX.md](./HARDWARE_TEST_MATRIX.md).
-- **Caveats:** Still need initial peer discovery; relay not required on LAN; battery cost; **Mac/laptop BLE not active yet** ([DISASTER_MESH_ROADMAP.md](./DISASTER_MESH_ROADMAP.md)); city-wide hundreds of hops **not supported**.
+- **Caveats:** Still need initial peer discovery; relay not required on LAN; battery cost; **Mac/Linux laptop BLE is built in (ADR 003 Phase 1b) but not hardware-verified; no Windows BLE path** ([DISASTER_MESH_ROADMAP.md](./DISASTER_MESH_ROADMAP.md)); city-wide hundreds of hops **not supported**.
 
 ---
 

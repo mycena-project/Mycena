@@ -20,6 +20,8 @@ import kotlinx.coroutines.launch
 import io.github.mycena_project.bindings.ChatMessage
 import io.github.mycena_project.bindings.GroupInfo
 import io.github.mycena_project.bindings.mycena
+import io.github.mycena_project.app.R
+import uniffi.mycena.MycenaException
 
 class GroupViewModel(application: Application) : AndroidViewModel(application) {
     private val _errors = MutableSharedFlow<String>(extraBufferCapacity = 1)
@@ -48,7 +50,16 @@ class GroupViewModel(application: Application) : AndroidViewModel(application) {
 
     fun deleteGroup(groupId: String) {
         viewModelScope.launch(Dispatchers.IO) {
-            mycena.deleteGroup(groupId)
+            try {
+                mycena.deleteGroup(groupId)
+            } catch (e: MycenaException) {
+                _errors.emit(
+                    getApplication<Application>().getString(
+                        R.string.group_delete_failed,
+                        e.message ?: e.javaClass.simpleName,
+                    ),
+                )
+            }
         }
     }
 
@@ -61,7 +72,16 @@ class GroupViewModel(application: Application) : AndroidViewModel(application) {
 
     fun sendGroupMessage(groupId: String, body: String) {
         viewModelScope.launch(Dispatchers.IO) {
-            mycena.sendGroupMessage(groupId, body)
+            try {
+                mycena.sendGroupMessage(groupId, body)
+            } catch (e: MycenaException) {
+                _errors.emit(
+                    getApplication<Application>().getString(
+                        R.string.group_send_failed,
+                        e.message ?: e.javaClass.simpleName,
+                    ),
+                )
+            }
         }
     }
 

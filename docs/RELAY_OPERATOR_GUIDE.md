@@ -2,16 +2,27 @@
 
 This document explains how an **independent third party** (not the Mycena core team) can run a public libp2p relay for the Mycena mesh and get listed in the federated bootstrap registry **without** letting a malicious operator Sybil-flood the relay list.
 
-## Anti-censorship bootstrap (not redundancy)
+## Current state: one live relay
 
-Mycena ships **seven equal default bootstrap relays** in every client (`STANDARD_BOOTSTRAP_RELAYS` in `crates/mycena-core/src/standard_bootstrap.rs`). This is a deliberate **anti-censorship** measure:
+**Status (2026-12):** Exactly **one** bootstrap relay is operated: slot `eu-fly` (`mycena-relay.fly.dev`, one Fly.io machine in Frankfurt, run by the maintainer). The other slots in `STANDARD_BOOTSTRAP_RELAYS` (`crates/mycena-core/src/standard_bootstrap.rs`) are **reservations**: placeholder IPv4s from the reserved 240.0.0.0/4 range, `*.mycena.network` hostnames and seed-derived peer identities. Clients neither dial nor trust reserved slots (`live: false`).
 
-- There is **no primary relay**. All slots are listed with the same weight.
-- Each slot includes **both** `/ip4/…` and `/dns4/…` multiaddrs (plus QUIC). Blocking DNS alone is insufficient; censors must block every IP **and** every hostname embedded in the binary.
-- Slots use **different hosting providers, regions, and legal jurisdictions** — no shared operator company across the default set.
-- Independent operators **claim a reserved slot** by deploying to the slot’s DNS + IPv4 and opening a signed registry update PR.
+Consequences:
 
-This is **not** classic HA redundancy (N+1 for uptime). It is **shutdown resistance**: no single DNS takedown or cloud-provider pressure should isolate users who have not configured custom bootstrap peers.
+- The internet bootstrap is a **single point of failure**. If that machine or account goes away, phones on different networks cannot find each other through the default relay. LAN, Bluetooth and QR invites still work.
+- There is **no** jurisdictional or provider diversity today.
+
+## Goal: anti-censorship bootstrap (not redundancy)
+
+The design target is several equal default relays in every client, with no primary:
+
+- All slots listed with the same weight.
+- Each slot includes **both** `/ip4/…` and `/dns4/…` multiaddrs (plus QUIC), so blocking DNS alone is insufficient.
+- Slots on **different hosting providers, regions and legal jurisdictions**, with no shared operator.
+- Independent operators **claim a reserved slot** and open a signed registry update PR.
+
+This is shutdown resistance rather than classic N+1 uptime.
+
+**Before a reserved slot goes live**, its entry must get a real IPv4 and hostname, and its `peer_seed` must be replaced by a `fixed_peer_id` from a freshly generated, private relay key. The current seeds (`peer:bootstrap:<slot>:v1`) are public, so anyone could derive those identities.
 
 Related code:
 

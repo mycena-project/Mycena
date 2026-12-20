@@ -13,7 +13,7 @@ pub use crate::standard_bootstrap::{
     standard_bootstrap_tcp_ip4_multiaddrs, RELAY_IPV4, RELAY_PEER_ID, STANDARD_BOOTSTRAP_RELAYS,
 };
 
-/// All embedded default bootstrap multiaddrs (equal weight, no preferred entry).
+/// Embedded default bootstrap multiaddrs of live relays (equal weight, no preferred entry).
 pub fn standard_bootstrap_multiaddrs() -> Vec<String> {
     crate::standard_bootstrap::standard_bootstrap_multiaddrs()
 }
@@ -361,9 +361,14 @@ mod tests {
         assert_eq!(peer_id, RELAY_PEER_ID);
     }
     #[test]
-    fn standard_bootstrap_has_seven_equal_relays() {
+    fn standard_bootstrap_lists_every_live_relay() {
         let addrs = standard_bootstrap_multiaddrs();
-        assert!(addrs.len() >= 28, "7 relays × (ip4+dns4) × (tcp+quic)");
+        let live = crate::standard_bootstrap::live_bootstrap_relays().count();
+        assert_eq!(
+            addrs.len(),
+            live * 4,
+            "live relays × (ip4+dns4) × (tcp+quic)"
+        );
         assert!(addrs.iter().any(|a| a.contains("mycena-relay.fly.dev")));
         assert!(addrs.iter().any(|a| a.contains("168.220.93.128")));
     }

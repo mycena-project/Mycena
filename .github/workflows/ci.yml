@@ -1,7 +1,8 @@
 name: Mycena CI
 
-# Budget-first CI for private repos. Set repository variable MYCENA_CI_TIER=full
-# when going public (see docs/CI_PUBLIC_TRANSITION.md).
+# The repository is public, so CI defaults to the full tier (desktop, cross
+# targets, Windows/macOS). Set repository variable MYCENA_CI_TIER=budget only to
+# fall back to the reduced pilot tier (see docs/CI_PUBLIC_TRANSITION.md).
 
 on:
   push:
@@ -20,8 +21,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # Default "budget" when the repo variable is unset (private pilot).
-  CI_TIER: ${{ vars.MYCENA_CI_TIER || 'budget' }}
+  # Default "full" when the repo variable is unset (public repository).
+  CI_TIER: ${{ vars.MYCENA_CI_TIER || 'full' }}
 
 jobs:
   changes:

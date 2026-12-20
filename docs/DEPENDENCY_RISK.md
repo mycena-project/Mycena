@@ -115,7 +115,7 @@ Regenerate locally:
 | Crate | Change |
 |---|---|
 | `serde_json` | 1.0.151 → 1.0.157 (RUSTSEC-2026-0649, RUSTSEC-2026-0650) |
-| `wasmtime` | 36.0.23 → 36.0.24 (the 36.0.24 patch line covers the December Wasmtime advisories) |
+| `wasmtime` | 36.0.23 → 36.0.24 → 36.0.25 (36.0.25 fixes RUSTSEC-2026-0691 and RUSTSEC-2026-0693, published 2026-12-18) |
 | `snow` | 0.9.6 → 0.9.7 (RUSTSEC-2026-0626, Noise handshake rollback) |
 | `curve25519-dalek` 5.0.0 | → 5.1.0 (the copy required by `x25519-dalek` 3) |
 | `curve25519-dalek` 4.1.3 | Still required by `ed25519-dalek` 2.2.0, `snow` 0.9.7 and `x25519-dalek` 2.0.1. RUSTSEC-2026-0620 is the AVX-512 backend only; stable builds do not select it. Ignored until 2027-03-31. |
