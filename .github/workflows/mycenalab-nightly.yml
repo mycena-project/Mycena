@@ -8,11 +8,11 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  CI_TIER: ${{ vars.MYCENA_CI_TIER || 'budget' }}
+  CI_TIER: ${{ vars.MYCENA_CI_TIER || 'full' }}
 
 jobs:
   dense-cluster-10k:
-    if: github.event_name == 'workflow_dispatch' || vars.MYCENA_CI_TIER == 'full'
+    if: github.event_name == 'workflow_dispatch' || vars.MYCENA_CI_TIER != 'budget'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:

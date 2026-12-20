@@ -38,7 +38,7 @@ Rust artifacts use the same `mycena-ffi` crate as Android.
 
 ---
 
-## BLE mesh host (implemented)
+## BLE mesh host (code present, scaffold quality)
 
 `BleMeshHost` mirrors Android `MeshService.updateBleBootstrap()`:
 

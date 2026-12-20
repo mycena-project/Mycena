@@ -10,18 +10,26 @@ import android.content.IntentFilter
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import io.github.mycena_project.app.MeshEvents
+import io.github.mycena_project.app.R
 import io.github.mycena_project.bindings.ConnectivityMode
 import io.github.mycena_project.bindings.ResourceMapEntry
 import io.github.mycena_project.bindings.SosPost
 import io.github.mycena_project.bindings.VolunteerTaskEntry
 import io.github.mycena_project.bindings.mycena
+import uniffi.mycena.MycenaException
 
 class SosViewModel(application: Application) : AndroidViewModel(application) {
+
+    private val _errors = MutableSharedFlow<String>(extraBufferCapacity = 1)
+    val errors: SharedFlow<String> = _errors.asSharedFlow()
 
     private val prefs = application.getSharedPreferences(PREFS_NAME, Application.MODE_PRIVATE)
 
@@ -123,13 +131,32 @@ class SosViewModel(application: Application) : AndroidViewModel(application) {
         refreshCrisisActive()
     }
 
-    fun postSos(geohash: String, message: String) {
+    /**
+     * Posts an SOS. [onResult] receives `true` only when the node accepted the post;
+     * on failure the reason is emitted on [errors] so the screen can show it and keep
+     * the draft, instead of pretending the help request went out.
+     */
+    fun postSos(geohash: String, message: String, onResult: (Boolean) -> Unit = {}) {
         viewModelScope.launch {
             val gh = geohash.trim()
-            mycena.postSos(gh, message.trim(), 3600u)
-            rememberGeohashPrefix(gh)
-            refreshAll()
-            triggerCrisisAutoRefresh()
+            val sent = try {
+                mycena.postSos(gh, message.trim(), 3600u)
+                true
+            } catch (e: MycenaException) {
+                _errors.emit(
+                    getApplication<Application>().getString(
+                        R.string.sos_post_failed,
+                        e.message ?: e.javaClass.simpleName,
+                    ),
+                )
+                false
+            }
+            onResult(sent)
+            if (sent) {
+                rememberGeohashPrefix(gh)
+                refreshAll()
+                triggerCrisisAutoRefresh()
+            }
         }
     }
 

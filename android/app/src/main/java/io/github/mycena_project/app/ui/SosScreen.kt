@@ -23,11 +23,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -94,7 +97,15 @@ fun SosScreen(navController: NavController, vm: SosViewModel = viewModel()) {
         "power" to stringResource(R.string.resource_category_power),
     )
 
-    Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.sos_title)) }) }) { padding ->
+    val snackbarHostState = remember { SnackbarHostState() }
+    LaunchedEffect(vm) {
+        vm.errors.collect { snackbarHostState.showSnackbar(it) }
+    }
+
+    Scaffold(
+        topBar = { TopAppBar(title = { Text(stringResource(R.string.sos_title)) }) },
+        snackbarHost = { SnackbarHost(snackbarHostState) },
+    ) { padding ->
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
@@ -197,8 +208,8 @@ fun SosScreen(navController: NavController, vm: SosViewModel = viewModel()) {
                 Button(
                     onClick = {
                         if (geohash.isNotBlank() && message.isNotBlank()) {
-                            vm.postSos(geohash, message)
-                            message = ""
+                            // Keep the draft until the node confirms; clear only on success.
+                            vm.postSos(geohash, message) { sent -> if (sent) message = "" }
                         }
                     },
                     enabled = geohash.isNotBlank() && message.isNotBlank(),

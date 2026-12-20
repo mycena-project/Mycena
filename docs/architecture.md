@@ -18,8 +18,9 @@ Current layout (2026-08). The stack is **Android-first** with a shared Rust mesh
 | `mycena-desktop` | Tauri desktop host |
 | `mycena-relay` | Public libp2p relay + token-gated `/status` |
 | `mycena-sim` | MycenaLab simulations / CI gates |
+| `miniapp-sdk` | CLI tools for mini-app bundles (lint, hash) |
 
-Layer rules: [adr/005-layer-cargo-boundaries.md](./adr/005-layer-cargo-boundaries.md). Enforced by `scripts/check-layer-boundaries.sh` (includes CLI and relay).
+Layer rules: [adr/005-layer-cargo-boundaries.md](./adr/005-layer-cargo-boundaries.md). Enforced by `scripts/check-layer-boundaries.sh` (includes CLI and relay). `mycena-ffi` and `mycena-sim` are **not** checked yet: the FFI imports `mycena-core` and `mycena-node` directly, so the facade boundary does not hold for the Android host today.
 
 ## Mobile hosts
 
