@@ -33,6 +33,7 @@ jobs:
       rust: ${{ steps.filter.outputs.rust }}
       workflows: ${{ steps.filter.outputs.workflows }}
       android: ${{ steps.filter.outputs.android }}
+      desktop: ${{ steps.filter.outputs.desktop }}
     steps:
       - uses: actions/checkout@v7
       - uses: dorny/paths-filter@v4
@@ -59,8 +60,15 @@ jobs:
             android:
               - 'android/**'
               - 'crates/mycena-ffi/**'
+            # Desktop code or anything that can change its dependency graph.
+            desktop:
+              - 'crates/mycena-desktop/**'
+              - 'Cargo.lock'
+              - 'Cargo.toml'
+              - 'rust-toolchain.toml'
 
   meta:
+    needs: [changes]
     if: github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
     outputs:
@@ -76,9 +84,15 @@ jobs:
           IS_PR=false
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             IS_PR=true
-            # PRs still skip the expensive desktop/Windows/macOS matrix.
-            # rust-budget (below) now runs integration tests, not lib-only.
-            FULL=false
+            # PRs skip the expensive desktop/Windows/macOS matrix unless the
+            # desktop crate or the dependency graph changed: those changes must
+            # not reach main unbuilt (Tauri dependency bumps did once).
+            # rust-budget (below) runs integration tests, not lib-only.
+            if [ "${{ needs.changes.outputs.desktop }}" = "true" ]; then
+              FULL=true
+            else
+              FULL=false
+            fi
           fi
           echo "full_ci=${FULL}" >> "$GITHUB_OUTPUT"
           echo "is_pr=${IS_PR}" >> "$GITHUB_OUTPUT"
