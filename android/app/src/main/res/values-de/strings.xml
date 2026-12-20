@@ -401,6 +401,9 @@ Passwort: %2$s</string>
     <string name="sos_post_failed">SOS nicht gesendet: %1$s</string>
     <string name="group_send_failed">Gruppennachricht nicht gesendet: %1$s</string>
     <string name="group_delete_failed">Gruppe konnte nicht gelöscht werden: %1$s</string>
+    <string name="wallet_send_failed">Zahlung nicht gesendet: %1$s</string>
+    <string name="bulletin_post_failed">Aushang nicht gesendet: %1$s</string>
+    <string name="resource_post_failed">Ressource nicht veröffentlicht: %1$s</string>
     <string name="sos_post_section">SOS senden</string>
     <string name="sos_title">Notfall-SOS</string>
     <string name="status_connected">%1$d Peer(s) verbunden</string>

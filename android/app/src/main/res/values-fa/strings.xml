@@ -394,6 +394,9 @@
     <string name="sos_post_failed">SOS ارسال نشد: %1$s</string>
     <string name="group_send_failed">پیام گروه ارسال نشد: %1$s</string>
     <string name="group_delete_failed">حذف گروه ممکن نشد: %1$s</string>
+    <string name="wallet_send_failed">پرداخت ارسال نشد: %1$s</string>
+    <string name="bulletin_post_failed">آگهی ارسال نشد: %1$s</string>
+    <string name="resource_post_failed">منبع منتشر نشد: %1$s</string>
     <string name="sos_post_section">ارسال SOS</string>
     <string name="sos_title">SOS اضطراری</string>
     <string name="status_connected">%1$d همتا متصل</string>
