@@ -35,6 +35,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
@@ -90,7 +92,16 @@ fun WalletScreen(navController: NavController, vm: WalletViewModel = viewModel()
         onDispose { }
     }
 
+    val snackbarHostState = remember { SnackbarHostState() }
+    val errorContext = LocalContext.current
+    LaunchedEffect(vm) {
+        vm.errors.collect {
+            snackbarHostState.showSnackbar(errorContext.getString(R.string.wallet_send_failed, it))
+        }
+    }
+
     Scaffold(
+        snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.wallet_title)) },

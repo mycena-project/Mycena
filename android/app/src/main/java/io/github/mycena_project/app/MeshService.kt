@@ -76,6 +76,9 @@ class MeshService : Service() {
     private var webrtcHost: WebRtcDiscoveryHost? = null
     private val notifiedAddresses = mutableSetOf<String>()
     private var nodeInitialized = false
+
+    /** True while initNode runs on IO, so a second start command does not init twice. */
+    private var nodeInitStarting = false
     private var wifiMulticastLock: WifiMulticastLock? = null
     private var networkReconnect: DefaultNetworkReconnect? = null
     private var crisisRefreshJob: kotlinx.coroutines.Job? = null
@@ -104,9 +107,10 @@ class MeshService : Service() {
             return START_STICKY
         }
 
-        if (nodeInitialized) {
+        if (nodeInitialized || nodeInitStarting) {
             return START_STICKY
         }
+        nodeInitStarting = true
 
         val dbPath = filesDir.absolutePath + "/mycena"
         File(dbPath).mkdirs()
@@ -128,7 +132,12 @@ class MeshService : Service() {
             prefs.getStringSet(SettingsViewModel.KEY_BULLETIN_SUBSCRIPTIONS, emptySet())
                 ?.toList()
                 .orEmpty()
+        // initNode opens the stores and starts the swarm, which can take seconds.
+        // It runs on IO so the service never blocks the main thread (ANR); the rest
+        // of the setup stays on Main as before.
+        serviceScope.launch {
         try {
+        withContext(Dispatchers.IO) {
         mycena.initNode(
             NodeConfig(
                 dbPath = dbPath,
@@ -142,12 +151,13 @@ class MeshService : Service() {
                 crowdMode = crowdModeEnabled,
             ),
         )
+        }
         mycena.setDisplayName(displayName)
         mycena.setRendezvousEnabled(rendezvousEnabled)
         if (crowdModeEnabled) {
             mycena.setCrowdMode(true)
         }
-        ActivityProfiles.loadRuntimeFromPrefs(this)
+        ActivityProfiles.loadRuntimeFromPrefs(this@MeshService)
         mycena.setEnergyState(
             ActivityProfiles.bundle(
                 ActivityProfiles.readLevel(getSharedPreferences("settings", MODE_PRIVATE)),
@@ -163,7 +173,7 @@ class MeshService : Service() {
         mycena.setCrisisManualMode(
             prefs.getInt(SosViewModel.KEY_CRISIS_MANUAL_MODE, SosViewModel.CRISIS_FOLLOW_AUTO).toUByte(),
         )
-        SosViewModel.refreshCrisisAutoFromPrefs(this)
+        SosViewModel.refreshCrisisAutoFromPrefs(this@MeshService)
         prefs.getString(SosViewModel.KEY_LOCAL_GEOHASH_PREFIX, null)
             ?.takeIf { it.isNotBlank() }
             ?.let { mycena.setLocalGeohashPrefix(it) }
@@ -235,22 +245,25 @@ class MeshService : Service() {
         nodeReady = true
         nodeFailed = false
         networkReconnect =
-            DefaultNetworkReconnect(this) {
+            DefaultNetworkReconnect(this@MeshService) {
                 serviceScope.launch(Dispatchers.IO) {
                     runCatching { mycena.noteNetworkChanged() }
                 }
             }.also { it.start() }
-        MeshUiState.start(this)
+        MeshUiState.start(this@MeshService)
         startWebRtcHost()
         updateBleBootstrap()
-        return START_STICKY
         } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) throw t
             if (t is VirtualMachineError) throw t
             StabilityDiagnostics.record("MeshService.initNode", t)
             nodeFailed = true
             nodeReady = false
-            return START_STICKY
+        } finally {
+            nodeInitStarting = false
         }
+        }
+        return START_STICKY
     }
 
     private fun enterForeground(): Boolean {

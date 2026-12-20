@@ -296,8 +296,9 @@ fun SosScreen(navController: NavController, vm: SosViewModel = viewModel()) {
                 Button(
                     onClick = {
                         if (geohash.isNotBlank() && resourceDescription.isNotBlank()) {
-                            vm.postResourceMap(geohash, resourceCategory, resourceDescription)
-                            resourceDescription = ""
+                            vm.postResourceMap(geohash, resourceCategory, resourceDescription) { posted ->
+                                if (posted) resourceDescription = ""
+                            }
                         }
                     },
                     enabled = geohash.isNotBlank() && resourceDescription.isNotBlank(),

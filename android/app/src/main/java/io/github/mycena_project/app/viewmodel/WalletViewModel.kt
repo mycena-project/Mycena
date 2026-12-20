@@ -7,7 +7,10 @@ import android.content.Intent
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
@@ -16,8 +19,12 @@ import io.github.mycena_project.bindings.HotWalletConfig
 import io.github.mycena_project.bindings.HotWalletStatus
 import io.github.mycena_project.bindings.TxInfo
 import io.github.mycena_project.bindings.mycena
+import uniffi.mycena.MycenaException
 
 class WalletViewModel : ViewModel() {
+    /** Failure reasons for user actions (payment not sent), shown by the screen. */
+    private val _errors = MutableSharedFlow<String>(extraBufferCapacity = 1)
+    val errors: SharedFlow<String> = _errors.asSharedFlow()
     private val _balance = MutableStateFlow(0L)
     val balance: StateFlow<Long> = _balance.asStateFlow()
     private val _pending = MutableStateFlow(0L)
@@ -90,8 +97,10 @@ class WalletViewModel : ViewModel() {
             val mxc = amountMxcText.toDoubleOrNull() ?: 0.0
             val muon = (mxc * 1_000_000.0).toLong().coerceAtLeast(0)
             if (muon > 0 && toAddress.isNotBlank()) {
-                runCatching {
+                try {
                     mycena.sendTransaction(toAddress.trim(), muon.toULong(), memo?.ifBlank { null })
+                } catch (e: MycenaException) {
+                    _errors.emit(e.message ?: e.javaClass.simpleName)
                 }
             }
             refresh()

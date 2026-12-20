@@ -160,12 +160,31 @@ class SosViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun postResourceMap(geohash: String, category: String, description: String) {
+    fun postResourceMap(
+        geohash: String,
+        category: String,
+        description: String,
+        onResult: (Boolean) -> Unit = {},
+    ) {
         viewModelScope.launch {
             val gh = geohash.trim()
-            mycena.postResourceMap(gh, category, description.trim(), 21_600u)
-            rememberGeohashPrefix(gh)
-            refreshAll()
+            val posted = try {
+                mycena.postResourceMap(gh, category, description.trim(), 21_600u)
+                true
+            } catch (e: MycenaException) {
+                _errors.emit(
+                    getApplication<Application>().getString(
+                        R.string.resource_post_failed,
+                        e.message ?: e.javaClass.simpleName,
+                    ),
+                )
+                false
+            }
+            onResult(posted)
+            if (posted) {
+                rememberGeohashPrefix(gh)
+                refreshAll()
+            }
         }
     }
 

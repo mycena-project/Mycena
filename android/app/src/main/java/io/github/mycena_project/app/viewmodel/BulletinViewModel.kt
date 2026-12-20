@@ -6,7 +6,10 @@ import android.app.Application
 import android.content.Context
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
@@ -14,8 +17,12 @@ import io.github.mycena_project.app.MeshEvent
 import io.github.mycena_project.app.meshEvents
 import io.github.mycena_project.bindings.BulletinPost
 import io.github.mycena_project.bindings.mycena
+import io.github.mycena_project.app.R
+import uniffi.mycena.MycenaException
 
 class BulletinViewModel(app: Application) : AndroidViewModel(app) {
+    private val _errors = MutableSharedFlow<String>(extraBufferCapacity = 1)
+    val errors: SharedFlow<String> = _errors.asSharedFlow()
     private val appContext = getApplication<Application>()
     private val prefs = appContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
@@ -71,7 +78,16 @@ class BulletinViewModel(app: Application) : AndroidViewModel(app) {
         val scope = _activeScope.value
         if (scope.isBlank() || title.isBlank() || body.isBlank()) return
         ensureSubscribed(scope)
-        mycena.postBulletin(scope, title.trim(), body.trim(), 86_400u)
+        try {
+            mycena.postBulletin(scope, title.trim(), body.trim(), 86_400u)
+        } catch (e: MycenaException) {
+            _errors.tryEmit(
+                getApplication<Application>().getString(
+                    R.string.bulletin_post_failed,
+                    e.message ?: e.javaClass.simpleName,
+                ),
+            )
+        }
         reloadPosts()
     }
 

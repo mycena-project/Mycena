@@ -88,7 +88,14 @@ class MiniAppBridgeService : Service() {
                 mycena.walletBalance().settledMuon.toLong()
 
             override fun sendTransaction(toAddress: String, amountMuon: Long, memo: String?) {
-                mycena.sendTransaction(toAddress, amountMuon.toULong(), memo?.ifBlank { null })
+                try {
+                    mycena.sendTransaction(toAddress, amountMuon.toULong(), memo?.ifBlank { null })
+                } catch (e: uniffi.mycena.MycenaException) {
+                    // Binder only carries a few exception types back to the caller;
+                    // IllegalStateException reaches the payment dialog, which reports
+                    // "payment failed" to the mini-app instead of "submitted".
+                    throw IllegalStateException(e.message ?: "payment failed")
+                }
             }
         }
 
