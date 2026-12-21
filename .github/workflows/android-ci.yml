@@ -32,6 +32,7 @@ jobs:
         with:
           filters: |
             android:
+              - '.github/workflows/android-ci.yml'
               - 'android/**'
               - 'crates/mycena-ffi/**'
               - 'crates/mycena-app/**'
@@ -44,7 +45,8 @@ jobs:
       github.actor != 'dependabot[bot]' &&
       (
         needs.changes.outputs.android == 'true' ||
-        (vars.MYCENA_CI_TIER == 'full' && github.event_name != 'pull_request')
+        github.event_name == 'workflow_dispatch' ||
+        (vars.MYCENA_CI_TIER != 'budget' && github.event_name != 'pull_request')
       )
     runs-on: ubuntu-latest
     timeout-minutes: 90
