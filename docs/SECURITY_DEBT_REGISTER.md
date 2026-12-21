@@ -993,6 +993,36 @@ This register records **known** security, privacy, abuse, and legal debt. It is 
 | **Implementation complexity** | M–L |
 | **Beta-blocker** | **no** |
 
+### SD-250 — Relay registry curator and operator keys derive from public seeds
+
+| Field | Value |
+|-------|-------|
+| **Severity** | Medium today (local file only); High once registries are fetched from the network |
+| **Affected systems** | `mycena-core::relay_registry` (`curator_keypair`, `operator_keypair`), `standard_bootstrap.rs` reserved slots |
+| **Exploitation scenario** | Curator keys come from `curator:{id}:v1` and operator keys from `operator:{label}:v1`. Anyone can derive them and produce "endorsed" registry entries that verify. Today a registry is only read from the embedded manifest and `<db>/relay_registry.json`, so an attacker needs write access to the app data directory. |
+| **Likelihood** | Low (today) |
+| **Impact** | Clients dial attacker relays: metadata exposure, eclipse of bootstrap |
+| **Current mitigations** | No network registry fetch; only `live: true` standard slots are dialed or trusted (2026-12-20); live relay uses `fixed_peer_id` |
+| **Missing mitigations** | Real curator keys held offline by named curators; pin their public keys in the binary; operators sign with their own keys |
+| **Proposed architecture changes** | Replace seed derivation with pinned public keys before any registry is fetched remotely or a second operator is listed |
+| **Implementation complexity** | S (code) + operational key ceremony |
+| **Beta-blocker** | **no** (yes before a remote registry ships) |
+
+### SD-251 — App databases not encrypted at rest
+
+| Field | Value |
+|-------|-------|
+| **Severity** | High (for the crisis use case) |
+| **Affected systems** | `mycena-app::storage`, `mycena-node` sled stores |
+| **Exploitation scenario** | Seized or rooted device, root backup, unencrypted laptop disk → read chat/mail history, contacts, SOS posts and group keys (join groups) |
+| **Likelihood** | Medium |
+| **Impact** | Confidentiality loss of history and groups |
+| **Current mitigations** | OS storage encryption and app sandbox; identity/enc keys are vault-encrypted; panic wipe |
+| **Missing mitigations** | App-level encryption of sled values with the vault master key |
+| **Proposed architecture changes** | Do together with the planned sled replacement (format change anyway) |
+| **Implementation complexity** | M |
+| **Beta-blocker** | **no** (documented in SECURITY.md and KNOWN_LIMITATIONS.md) |
+
 ---
 
 ## Beta-blocker summary (must resolve or sign off)

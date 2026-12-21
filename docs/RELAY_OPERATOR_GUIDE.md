@@ -209,6 +209,13 @@ Optional but recommended: append snapshots when your monitor probes `/status`. C
 
 Endorsement payload (`MYCENA/RELAY/ENDORSE/v1\0` + registration digest + peer_id + signed_at_ms).
 
+> **Limitation (SD-250):** curator and operator keys are currently derived from public
+> seeds (`curator:{id}:v1`, `operator:{label}:v1`), so anyone can compute them and produce
+> endorsements that verify. This is acceptable only while registries are read from the
+> binary and a local file. Before a registry is fetched from the network or a second
+> operator is listed, curators need real private keys held offline and their public keys
+> pinned in the client.
+
 ### Why this limits Sybil attacks
 
 A malicious operator cannot unilaterally:

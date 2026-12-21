@@ -42,6 +42,14 @@ ChaCha20-Poly1305 with a master key from:
 
 The fallback is weaker than keyring or future hardware-bound options. See [SECURE_HARDWARE_STATUS.md](./SECURE_HARDWARE_STATUS.md) for Play/App Store readiness.
 
+**Not encrypted at rest (SD-251):** the local app databases (sled, bincode) — chat and
+mail history, contacts, bulletins/SOS posts, MeshCoin state and **group keys** — are stored
+without app-level encryption. They rely on the operating system's storage protection
+(Android file-based encryption / app sandbox, desktop disk encryption). Anyone who can read
+the app's data directory — an unlocked or rooted seized phone, a backup tool with root, an
+unencrypted laptop disk — can read the history and join groups. Use **panic wipe** before
+field use where seizure is a risk.
+
 ## Known limitations (beta)
 
 - **Forward secrecy (partial):** v1 Double Ratchet protects post-handshake 1:1 traffic;
