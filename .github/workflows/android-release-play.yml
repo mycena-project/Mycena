@@ -136,6 +136,14 @@ jobs:
           java-version: "17"
           distribution: "temurin"
 
+      # Caches Gradle dependencies and the wrapper between runs. Maven Central
+      # answered 429 (Too Many Requests) often enough to fail Android CI; with a
+      # warm cache the build barely touches it.
+      - name: Set up Gradle (dependency cache)
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+
       - name: Set up Android SDK (for Gradle AGP)
         uses: android-actions/setup-android@v4
         with:

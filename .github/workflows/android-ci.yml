@@ -32,6 +32,7 @@ jobs:
         with:
           filters: |
             android:
+              - '.github/workflows/android-ci.yml'
               - 'android/**'
               - 'crates/mycena-ffi/**'
               - 'crates/mycena-app/**'
@@ -44,7 +45,8 @@ jobs:
       github.actor != 'dependabot[bot]' &&
       (
         needs.changes.outputs.android == 'true' ||
-        (vars.MYCENA_CI_TIER == 'full' && github.event_name != 'pull_request')
+        github.event_name == 'workflow_dispatch' ||
+        (vars.MYCENA_CI_TIER != 'budget' && github.event_name != 'pull_request')
       )
     runs-on: ubuntu-latest
     timeout-minutes: 90
@@ -76,6 +78,14 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+
+      # Caches Gradle dependencies and the wrapper between runs. Maven Central
+      # answered 429 (Too Many Requests) often enough to fail Android CI; with a
+      # warm cache the build barely touches it.
+      - name: Set up Gradle (dependency cache)
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
