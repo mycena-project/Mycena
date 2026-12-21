@@ -12,7 +12,9 @@
 
 **Mycena is an open-source messenger that keeps working when the network doesn't.**
 Phones and laptops connect directly over Bluetooth and Wi-Fi and pass end-to-end encrypted
-messages from device to device, with no central server, no account and no phone number.
+messages from device to device, with no message server, no account and no phone number.
+On the same network or over Bluetooth no server is involved at all; across the internet, one
+optional relay helps devices find each other but never sees message content.
 
 Like the glowing mycelium beneath a forest, the network is invisible until you need it:
 during a power cut, a storm, an overloaded network at a big event, or an internet shutdown.
