@@ -16,7 +16,7 @@ object WifiDirectRelay {
 
     suspend fun flushOutbound(context: Context, host: WifiDirectBearerHost) {
         withContext(Dispatchers.IO) {
-            val items = mycena.drainBearerOutbound(null, 8u)
+            val items = mycena.drainBearerOutboundMedium(MEDIUM_WIFI_DIRECT, null, 8u)
             val byPeer = items.filter { it.medium == MEDIUM_WIFI_DIRECT }.groupBy { it.toPeer }
             for ((peerId, frames) in byPeer) {
                 val address = BleMeshLinkRegistry.addressForPeer(peerId) ?: continue
