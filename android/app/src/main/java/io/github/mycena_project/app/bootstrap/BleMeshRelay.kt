@@ -25,7 +25,8 @@ object BleMeshRelay {
                     ?: return@withContext
             val connected = mycena.connectedPeers().toSet()
             val bleAddrs = mycena.blePeerAddrs()
-            val items = mycena.drainBearerOutbound(null, 16u)
+            // BLE frames only: draining all media here dropped Wi-Fi Direct/WebRTC frames.
+            val items = mycena.drainBearerOutboundMedium(0u, null, 16u)
             for (item in items) {
                 if (item.medium != 0u.toUByte()) continue
                 if (!shouldSendOverBle(item.toPeer, connected, bleAddrs)) continue

@@ -176,6 +176,10 @@ object mycena {
         uniffi.mycena.drainBleOutbound(toPeer, max)
     fun drainBearerOutbound(toPeer: String?, max: UInt): List<BleOutboundFrame> =
         uniffi.mycena.drainBearerOutbound(toPeer, max)
+
+    /** Only frames for one medium; use this from a medium's sender. */
+    fun drainBearerOutboundMedium(medium: UByte, toPeer: String?, max: UInt): List<BleOutboundFrame> =
+        uniffi.mycena.drainBearerOutboundMedium(medium, toPeer, max)
     fun queueBearerBulk(toPeer: String, payload: ByteArray) =
         uniffi.mycena.queueBearerBulk(toPeer, payload)
     fun registerBleLink(peerId: String, deviceId: String) =

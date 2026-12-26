@@ -55,10 +55,13 @@ class WebRtcDiscoveryHost(
         loopJob =
             scope.launch(Dispatchers.IO) {
                 while (isActive) {
-                    runCatching { tick() }.onFailure {
+                    val busy = runCatching { tick() }.getOrElse {
                         Log.w(tag, "tick failed: ${it.message}")
+                        false
                     }
-                    delay(TICK_MS)
+                    // Poll fast only while WebRTC is in use. Idle, three native
+                    // calls every 400 ms kept the CPU from settling (battery).
+                    delay(if (busy || sessions.isNotEmpty()) TICK_MS else IDLE_TICK_MS)
                 }
             }
         Log.i(tag, "WebRTC host started")
@@ -74,7 +77,8 @@ class WebRtcDiscoveryHost(
         mycena.setWebRtcAvailable(false)
     }
 
-    private suspend fun tick() {
+    /** Returns true if there was signaling work (stay on the fast tick). */
+    private suspend fun tick(): Boolean {
         val negotiate = mycena.drainWebRtcNegotiationRequests(4u)
         for (peer in negotiate) {
             createOffer(peer)
@@ -83,7 +87,10 @@ class WebRtcDiscoveryHost(
         for (signal in signals) {
             handleSignal(signal)
         }
-        WebRtcRelay.flushOutbound(this)
+        if (sessions.isNotEmpty()) {
+            WebRtcRelay.flushOutbound(this)
+        }
+        return negotiate.isNotEmpty() || signals.isNotEmpty()
     }
 
     private suspend fun createOffer(peerId: String) {
@@ -281,6 +288,9 @@ class WebRtcDiscoveryHost(
 
     companion object {
         private const val TICK_MS = 400L
+
+        /** Poll interval without sessions or signaling; a new negotiation starts within this. */
+        private const val IDLE_TICK_MS = 5_000L
         private const val DATA_CHANNEL_LABEL = "mycena-mesh"
     }
 }

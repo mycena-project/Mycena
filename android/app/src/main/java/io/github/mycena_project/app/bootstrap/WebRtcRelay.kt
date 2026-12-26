@@ -14,7 +14,7 @@ object WebRtcRelay {
 
     suspend fun flushOutbound(host: WebRtcDiscoveryHost) {
         withContext(Dispatchers.IO) {
-            val items = mycena.drainBearerOutbound(null, 12u)
+            val items = mycena.drainBearerOutboundMedium(MEDIUM_WEBRTC, null, 12u)
             val byPeer = items.filter { it.medium == MEDIUM_WEBRTC }.groupBy { it.toPeer }
             for ((peerId, frames) in byPeer) {
                 for (frame in frames) {
